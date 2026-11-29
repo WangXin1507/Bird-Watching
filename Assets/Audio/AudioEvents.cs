@@ -7,6 +7,14 @@ public static class AudioEvents
 {
     public static class Bird
     {
+        public static readonly EventReference Bird_Clean_SFX = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Bird/Bird Clean SFX",
+#endif
+            Guid = FMOD.GUID.Parse("{deebad55-bf82-4a0e-83e6-187ebeb47645}")
+        };
+
         public static readonly EventReference Bird_Flap_SFX = new EventReference
         {
 #if UNITY_EDITOR
@@ -46,10 +54,34 @@ public static class AudioEvents
 #endif
             Guid = FMOD.GUID.Parse("{da1e7c2d-e552-4ead-b76d-9c508915fa9e}")
         };
+
+        public static readonly EventReference Bird_Wings_SFX = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Bird/Bird Wings SFX",
+#endif
+            Guid = FMOD.GUID.Parse("{0b0efde5-82a1-42b4-9797-ad05289419f6}")
+        };
     }
 
     public static class Conversation
     {
+        public static readonly EventReference Flower_Bed_Convo = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Conversation/Flower Bed Convo",
+#endif
+            Guid = FMOD.GUID.Parse("{6737fb0d-7503-45d4-97ed-cdc1f30d709a}")
+        };
+
+        public static readonly EventReference Luke_Convo_2 = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Conversation/Luke Convo 2",
+#endif
+            Guid = FMOD.GUID.Parse("{42cb90f4-319c-4ffe-a366-8f414a80f762}")
+        };
+
         public static readonly EventReference Luke_Convo_Test = new EventReference
         {
 #if UNITY_EDITOR
@@ -69,12 +101,28 @@ public static class AudioEvents
 
     public static class Environment
     {
+        public static readonly EventReference BirdPeck = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Environment/BirdPeck",
+#endif
+            Guid = FMOD.GUID.Parse("{843a8752-c0be-466b-bd67-bd091abf8007}")
+        };
+
         public static readonly EventReference BushRustle = new EventReference
         {
 #if UNITY_EDITOR
             Path = "event:/Environment/BushRustle",
 #endif
             Guid = FMOD.GUID.Parse("{81d0f325-73bd-49bd-bbaa-b03250ea9a13}")
+        };
+
+        public static readonly EventReference SoilCrunch = new EventReference
+        {
+#if UNITY_EDITOR
+            Path = "event:/Environment/SoilCrunch",
+#endif
+            Guid = FMOD.GUID.Parse("{fc94e873-cf0e-4ccf-96d7-044a044b4886}")
         };
     }
 

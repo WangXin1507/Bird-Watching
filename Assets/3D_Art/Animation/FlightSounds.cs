@@ -35,12 +35,12 @@ public class FlightSounds : MonoBehaviour
 
     public void Land()
     {
-        AudioManager.PlayOneShot(AudioEvents.Bird.Bird_Flap_SFX, transform.position);
+        AudioManager.PlayOneShot(AudioEvents.Bird.Bird_Wings_SFX, transform.position);
     }
 
     public void Impact()
     {
-        if (GetComponent<Animator>().GetFloat("Speed") <= 0.2f) return;
+        if (GetComponent<Animator>().GetFloat("Speed") <= 0.4f) return;
         AudioManager.PlayOneShot(AudioEvents.Bird.Bird_Land_SFX, transform.position);
     }
 }

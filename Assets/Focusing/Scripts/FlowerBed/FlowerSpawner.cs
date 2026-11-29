@@ -1,3 +1,4 @@
+using FMODUnity;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,7 @@ public class FlowerSpawner : InteractInFocus
 
     [Tooltip("Optional: shows a display copy of the flower on the spawner.")]
     [SerializeField] private Transform displayAnchor;
+    [SerializeField] private EventReference flowerSpawningSound;
 
     private void Start()
     {
@@ -26,7 +28,10 @@ public class FlowerSpawner : InteractInFocus
         }
 
         if (PlayerFlowerHolder.Instance.TryGive(flowerType))
+        {
+            AudioManager.PlayOneShot(flowerSpawningSound, transform.position);
             Debug.Log($"Picked up {flowerType}");
+        }
         else
             Debug.Log($"Already holding {PlayerFlowerHolder.Instance.HeldFlower}");
     }
