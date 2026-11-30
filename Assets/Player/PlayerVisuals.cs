@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -523,7 +523,7 @@ public class PlayerVisuals : MonoBehaviour
                 continue;
             }
 
-            if (!action.actionMap.enabled) action.actionMap.Enable();
+            // Don't force the map on: InputManager switches maps per InputMode (gameplay/menu/focus).
 
             string trigger = entry.trigger;
             entry.handler = _ => OnTriggerInput(trigger);

@@ -5,8 +5,12 @@ using UnityEngine;
 public class FocusingInteract : Interactable
 {
     [SerializeField] CinemachineCamera cinemachineCamera;
+    [Tooltip("Layers the focus click raycast can hit.")]
+    [SerializeField] private LayerMask focusRaycastMask = ~0;
     
     public bool isFocused = false;
+
+    public LayerMask RaycastMask => focusRaycastMask;
     
     public override void Interact()
     {
@@ -20,7 +24,15 @@ public class FocusingInteract : Interactable
 
     private void Start()
     {
-        InputManager.Instance.InteractClicked += OnInteract;
+        InputManager.Instance.FocusExitClicked += OnExitFocus;
+        InputManager.Instance.FocusSelectClicked += OnFocusSelect;
+    }
+
+    private void OnDestroy()
+    {
+        if (InputManager.Instance == null) return;
+        InputManager.Instance.FocusExitClicked -= OnExitFocus;
+        InputManager.Instance.FocusSelectClicked -= OnFocusSelect;
     }
     
     private IEnumerator FocusedCountdown(float seconds)
@@ -28,8 +40,8 @@ public class FocusingInteract : Interactable
         yield return new WaitForSeconds(seconds);
         isFocused = true;
         PlayerID.LockMovement();
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        InputManager.Instance.SetFocusMode(true); // Focus map, OS cursor hidden
+        FocusCursor.GetOrCreate().Begin(this);    // virtual cursor: mouse or left stick
     }
     
     private IEnumerator UnFocusedCountdown(float seconds)
@@ -37,16 +49,35 @@ public class FocusingInteract : Interactable
         yield return new WaitForSeconds(seconds);
         isFocused = false;
         PlayerID.UnlockMovement();
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        InputManager.Instance.SetFocusMode(false); // back to Player map + locked cursor
     }
 
-    private void OnInteract()
+    private void OnExitFocus()
     {
         if (isFocused)
         {
+            // Hide the cursor right away so nothing can be clicked during the camera blend back.
+            if (FocusCursor.Instance != null && FocusCursor.Instance.Owner == this) FocusCursor.Instance.End();
             cinemachineCamera.Priority = 0;
             StartCoroutine(UnFocusedCountdown(0.1f));
         }
+    }
+
+    // Click / A: select whatever the focus cursor is hovering (it only hovers this bed's targets).
+    private void OnFocusSelect()
+    {
+        if (!isFocused) return;
+
+        FocusCursor cursor = FocusCursor.Instance;
+        if (cursor == null || cursor.Owner != this) return;
+
+        InteractInFocus target = cursor.Hovered;
+        if (target != null && target.CanSelect)
+            target.Interact();
+    }
+
+    private void OnDisable()
+    {
+        if (FocusCursor.Instance != null && FocusCursor.Instance.Owner == this) FocusCursor.Instance.End();
     }
 }
