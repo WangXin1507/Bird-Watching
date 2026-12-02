@@ -36,7 +36,9 @@ public class Journal : SingletonBehaviour<Journal>
         afterLoad = true;
     }
 
-    /// <summary>Finds the scene entry (trinket + reward camera) for a mission.</summary>
+    /// <summary>
+    /// Finds the scene entry (trinket + reward camera) for a mission
+    /// </summary>
     public bool TryGetMissionInScene(MissionData mission, out MissionInScene entry)
     {
         foreach (MissionInScene candidate in missions)
