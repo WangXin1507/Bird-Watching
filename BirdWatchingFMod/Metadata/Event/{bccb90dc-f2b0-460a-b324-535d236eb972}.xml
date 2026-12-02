@@ -59,7 +59,11 @@
 			<destination>{66e87273-c19f-4d22-a384-d8a633e43eb2}</destination>
 		</relationship>
 	</object>
-	<object class="EventAutomatableProperties" id="{8ab828af-35c0-4d73-87a2-1fa9c8baa5f4}" />
+	<object class="EventAutomatableProperties" id="{8ab828af-35c0-4d73-87a2-1fa9c8baa5f4}">
+		<property name="dopplerEnabled">
+			<value>true</value>
+		</property>
+	</object>
 	<object class="MarkerTrack" id="{14bf0605-a610-46e4-928b-61cf70b0bde0}" />
 	<object class="Timeline" id="{83f8a666-0ac5-4116-b8ea-79d5f66c8de5}">
 		<property name="isProxyEnabled">
@@ -73,7 +77,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{35390e49-7dca-4aa7-865c-65a4959dae95}">
 		<property name="volume">
-			<value>-17.5</value>
+			<value>-8.5</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{4de9265e-aa7c-46cc-aaf7-268ae9d30ae6}</destination>

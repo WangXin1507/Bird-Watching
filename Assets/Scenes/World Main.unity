@@ -1867,6 +1867,13 @@ MonoBehaviour:
   appearOnFocus: {fileID: 0}
   flowerType: 3
   displayAnchor: {fileID: 0}
+  flowerSpawningSound:
+    Guid:
+      Data1: -57350029
+      Data2: 1288687374
+      Data3: 1241831318
+      Data4: -2042082556
+    Path: event:/Environment/SoilCrunch
 --- !u!65 &101589855
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3871,11 +3878,11 @@ MonoBehaviour:
   highlightMaterial: {fileID: 2100000, guid: b0572dddfe2661444953b7cb980e4e16, type: 2}
   interactSound:
     Guid:
-      Data1: -2117012699
-      Data2: 1237152701
-      Data3: 850438843
-      Data4: 328919632
-    Path: event:/Environment/BushRustle
+      Data1: -57350029
+      Data2: 1288687374
+      Data3: 1241831318
+      Data4: -2042082556
+    Path: event:/Environment/SoilCrunch
   acceptableItems:
   - {fileID: 11400000, guid: 44d3085a8cfd76c4999ec22e5a8b7ce0, type: 2}
   - {fileID: 11400000, guid: e796b118469669b449d1fe7769a0e884, type: 2}
@@ -33364,13 +33371,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1284440708}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.27059805, y: 0.6532815, z: 0.27059805, w: 0.6532815}
+  m_LocalRotation: {x: 0.6532815, y: -0.27059805, z: 0.27059805, w: 0.6532815}
   m_LocalPosition: {x: 0.5, y: 0, z: 0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 834948388}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 45}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 45}
 --- !u!1001 &1285457702
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36324,6 +36331,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -39.440308
       objectReference: {fileID: 0}
+    - target: {fileID: 1380975707971381119, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_Size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1401994898000894978, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 26.894405
@@ -36411,26 +36422,6 @@ PrefabInstance:
     - target: {fileID: 1710776733731539274, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 24.965939
-      objectReference: {fileID: 0}
-    - target: {fileID: 1735669422197277753, guid: 7b945834a0911864f9023aee8044449d, type: 3}
-      propertyPath: m_Height
-      value: 0.19628711
-      objectReference: {fileID: 0}
-    - target: {fileID: 1735669422197277753, guid: 7b945834a0911864f9023aee8044449d, type: 3}
-      propertyPath: m_Radius
-      value: 0.098143555
-      objectReference: {fileID: 0}
-    - target: {fileID: 1735669422197277753, guid: 7b945834a0911864f9023aee8044449d, type: 3}
-      propertyPath: m_Center.x
-      value: 0.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 1735669422197277753, guid: 7b945834a0911864f9023aee8044449d, type: 3}
-      propertyPath: m_Center.y
-      value: 0.09
-      objectReference: {fileID: 0}
-    - target: {fileID: 1735669422197277753, guid: 7b945834a0911864f9023aee8044449d, type: 3}
-      propertyPath: m_Center.z
-      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 1791028477097709995, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -36606,7 +36597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2188626570381399317, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -33299006
+      value: -34317260
       objectReference: {fileID: 0}
     - target: {fileID: 2204938772551962573, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -37702,31 +37693,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.781723
+      value: -34.858906
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.02723
+      value: 8.995811
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 31.810072
+      value: 31.830893
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.93612194
+      value: 0.92045
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.34488663
+      value: -0.36654216
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.06452724
+      value: 0.12608594
       objectReference: {fileID: 0}
     - target: {fileID: 5428147382112990662, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.023773141
+      value: 0.05021002
       objectReference: {fileID: 0}
     - target: {fileID: 5431105626081633168, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -39090,31 +39081,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -34.836777
+      value: -34.967392
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.978717
+      value: 8.9263525
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 31.416859
+      value: 31.452192
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9679016
+      value: 0.95437473
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.24165599
+      value: -0.26530564
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.06700072
+      value: 0.13204028
       objectReference: {fileID: 0}
     - target: {fileID: 8618902038380974585, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.016728064
+      value: 0.03670577
       objectReference: {fileID: 0}
     - target: {fileID: 8760385411315486046, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -41801,8 +41792,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451078093}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.26068276, y: -0.61630774, z: -0.2270605, w: 0.7075682}
-  m_LocalPosition: {x: -31.810339, y: 9.02723, z: -34.78147}
+  m_LocalRotation: {x: -0.29468924, y: -0.56169736, z: -0.22367951, w: 0.74001473}
+  m_LocalPosition: {x: -31.83116, y: 8.995811, z: -34.858654}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -58100,9 +58091,69 @@ PrefabInstance:
       propertyPath: flowers.Array.data[3].prefab
       value: 
       objectReference: {fileID: 4727248637822593582, guid: 43e19a25ce70abb4e90e445b8f766a74, type: 3}
+    - target: {fileID: 4974404149911589480, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Path
+      value: event:/Environment/SoilCrunch
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974404149911589480, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data1
+      value: -57350029
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974404149911589480, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data2
+      value: 1288687374
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974404149911589480, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data3
+      value: 1241831318
+      objectReference: {fileID: 0}
+    - target: {fileID: 4974404149911589480, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data4
+      value: -2042082556
+      objectReference: {fileID: 0}
     - target: {fileID: 5906773969424691410, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
       propertyPath: m_Name
       value: FlowerBed
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735184499164089284, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Path
+      value: event:/Environment/SoilCrunch
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735184499164089284, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data1
+      value: -57350029
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735184499164089284, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data2
+      value: 1288687374
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735184499164089284, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data3
+      value: 1241831318
+      objectReference: {fileID: 0}
+    - target: {fileID: 6735184499164089284, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data4
+      value: -2042082556
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967493517540530822, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Path
+      value: event:/Environment/SoilCrunch
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967493517540530822, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data1
+      value: -57350029
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967493517540530822, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data2
+      value: 1288687374
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967493517540530822, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data3
+      value: 1241831318
+      objectReference: {fileID: 0}
+    - target: {fileID: 6967493517540530822, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerSpawningSound.Guid.Data4
+      value: -2042082556
       objectReference: {fileID: 0}
     - target: {fileID: 7420413406368464887, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -58149,8 +58200,28 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 09eb080ac835dcc4aaf8742b422cdc4d, type: 2}
     - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerPickingSound.Path
+      value: event:/Environment/BirdPeck
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
       propertyPath: neededFlowerTypes.Array.size
       value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerPickingSound.Guid.Data1
+      value: -2076539054
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerPickingSound.Guid.Data2
+      value: 1181466814
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerPickingSound.Guid.Data3
+      value: 163407805
+      objectReference: {fileID: 0}
+    - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
+      propertyPath: flowerPickingSound.Guid.Data4
+      value: 125878042
       objectReference: {fileID: 0}
     - target: {fileID: 8912968217516861340, guid: bfa28d4115647b84b842b35693b4858f, type: 3}
       propertyPath: 'neededFlowerTypes.Array.data[0]'

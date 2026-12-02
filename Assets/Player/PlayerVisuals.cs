@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +40,8 @@ public class PlayerVisuals : MonoBehaviour
     private static readonly int ClimbId = Animator.StringToHash("Climb");
     private static readonly int IsFlyingId = Animator.StringToHash("IsFlying");
     private static readonly int TurnId = Animator.StringToHash("Turn");
+    private static readonly string InteractId = "Interact";
+    private static readonly string RandomFloatId = "RandomIdle";
 
     // The ground ray starts this far above the tracked point so it still finds ground the bird is sunk into.
     private const float ProbeLift = 0.5f;
@@ -113,6 +116,11 @@ public class PlayerVisuals : MonoBehaviour
     [Tooltip("Seconds a trigger waits to be used before it is cleared, so a press the graph can't act on " +
              "right now (e.g. a ground-only action mid-air) doesn't fire later by surprise.")]
     [SerializeField] private float triggerBufferTime = 0.15f;
+    
+    [Header("Blink Materials")]
+    [SerializeField] private Material eyeMaterial;
+    [SerializeField] private Material eyeWhiteMaterial;
+    [SerializeField] private float blinkTime;
 
     // Motion
     private bool hasPrevious;
@@ -177,7 +185,58 @@ public class PlayerVisuals : MonoBehaviour
             }
         }
 
+        StartCoroutine(RandomIdleCoroutine());
+        StartCoroutine(RandomBlinkCoroutine());
+        InputManager.Instance.InteractClicked += Interact;
+        InputManager.Instance.HoldClicked += Interact;
         BindInput();
+    }
+
+    private IEnumerator RandomIdleCoroutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(2f);
+            float random =  UnityEngine.Random.Range(0f, 1f);
+            if (random < 0.5f)
+            {
+                RandomIdle();
+            }
+        }
+    }
+    
+    private IEnumerator RandomBlinkCoroutine()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(1f);
+            float random =  UnityEngine.Random.Range(0f, 1f);
+            if (random < 0.7f)
+            {
+                StartCoroutine(BlinkCoroutine());
+            }
+        }
+    }
+
+    private IEnumerator BlinkCoroutine()
+    {
+        SetEyeBlink(0f);
+        yield return new WaitForSeconds(blinkTime/6f);
+        SetEyeBlink(0.33f);
+        yield return new WaitForSeconds(blinkTime/6f);
+        SetEyeBlink(0.6f);
+        yield return new WaitForSeconds(blinkTime/6f);
+        yield return new WaitForSeconds(blinkTime/6f);
+        SetEyeBlink(0.33f);
+        yield return new WaitForSeconds(blinkTime/6f);
+        SetEyeBlink(0f);
+        yield return new WaitForSeconds(blinkTime/6f);
+    }
+
+    private void SetEyeBlink(float scale)
+    {
+        eyeMaterial.mainTextureOffset = new Vector2(scale, 0f);
+        eyeWhiteMaterial.mainTextureOffset = new Vector2(scale, 0f);
     }
 
     private void OnEnable()
@@ -414,6 +473,17 @@ public class PlayerVisuals : MonoBehaviour
         pendingTriggers[id] = Time.time + triggerBufferTime;
     }
 
+    public void Interact()
+    {
+        Debug.Log("Interactingdawdwawadd");
+        Trigger(InteractId);
+    }
+
+    public void RandomIdle()
+    {
+        Trigger(RandomFloatId);
+    }
+
     private void ExpireTriggers()
     {
         if (pendingTriggers.Count == 0 || animator == null) return;
@@ -438,6 +508,9 @@ public class PlayerVisuals : MonoBehaviour
         if (inputBound || inputTriggers.Count == 0) return;
         if (InputManager.Instance == null || InputManager.Instance.Actions == null) return;
 
+        InputManager.Instance.InteractClicked += Interact;
+        InputManager.Instance.HoldClicked += Interact;
+        
         InputActionAsset asset = InputManager.Instance.Actions.asset;
         foreach (InputTrigger entry in inputTriggers)
         {
@@ -450,7 +523,7 @@ public class PlayerVisuals : MonoBehaviour
                 continue;
             }
 
-            if (!action.actionMap.enabled) action.actionMap.Enable();
+            // Don't force the map on: InputManager switches maps per InputMode (gameplay/menu/focus).
 
             string trigger = entry.trigger;
             entry.handler = _ => OnTriggerInput(trigger);
@@ -472,6 +545,9 @@ public class PlayerVisuals : MonoBehaviour
             entry.handler = null;
         }
 
+        InputManager.Instance.InteractClicked -= Interact;
+        InputManager.Instance.HoldClicked -= Interact;
+        
         inputBound = false;
     }
 

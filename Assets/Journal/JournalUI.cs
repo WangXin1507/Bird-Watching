@@ -41,6 +41,7 @@ public class JournalUI : MonoBehaviour
     private int currentPage;
     private ATranscriptEntry currentOpen;
     private bool openedTranscript = false;
+    private GameObject selectedBeforeTranscript;
     
     public static JournalUI Instance { get; private set; }
 
@@ -62,6 +63,29 @@ public class JournalUI : MonoBehaviour
     private void Start()
     {
         InputManager.Instance.JournalClicked += OnJournalClicked;
+        InputManager.Instance.CancelClicked += OnCancel;
+        InputManager.Instance.PageLeftClicked += OnPageLeft;
+        InputManager.Instance.PageRightClicked += OnPageRight;
+    }
+
+    private bool IsOpen => gameObject.GetComponent<Canvas>().enabled;
+
+    // Only react to menu buttons when the journal itself was the top menu (not a transcript or pause).
+    private bool IsTop => InputManager.Instance != null && InputManager.Instance.IsInputTarget(this);
+
+    private void OnCancel()
+    {
+        if (IsOpen && IsTop) CloseJournal();
+    }
+
+    private void OnPageLeft()
+    {
+        if (IsOpen && IsTop) PreviousPage();
+    }
+
+    private void OnPageRight()
+    {
+        if (IsOpen && IsTop) NextPage();
     }
 
     private void OnDestroy()
@@ -71,6 +95,15 @@ public class JournalUI : MonoBehaviour
 
         foreach (var slot in transcriptSlots)
             slot.button.onClick.RemoveAllListeners();
+
+        if (InputManager.Instance != null)
+        {
+            InputManager.Instance.JournalClicked -= OnJournalClicked;
+            InputManager.Instance.CancelClicked -= OnCancel;
+            InputManager.Instance.PageLeftClicked -= OnPageLeft;
+            InputManager.Instance.PageRightClicked -= OnPageRight;
+        }
+        if (Instance == this) Instance = null;
     }
 
     public void OnJournalClicked()
@@ -91,32 +124,38 @@ public class JournalUI : MonoBehaviour
 
     public void OpenJournal(bool overrideCursor = false)
     {
-        if (!overrideCursor && Cursor.lockState == CursorLockMode.None)
+        if (!overrideCursor && (Cursor.lockState == CursorLockMode.None || InputManager.Instance.AnyMenuOpen))
         {
             return;
         }
         
         PlayerID.LockMovement();
         Time.timeScale = 0.0f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         
         gameObject.GetComponent<Canvas>().enabled = true;
+        InputManager.Instance.SetMenuOpen(this, true); // switches to the UI map and unlocks the cursor
         AudioManager.PlayOneShot(AudioEvents.Journal.JournalOpen);
         
         if (Journal.instance.lastMissionChanged != null)
             GoToMission(Journal.instance.lastMissionChanged);
+
+        // GoToMission doesn't redraw when we're already on that page, so select explicitly.
+        // Otherwise selection stays on whatever was selected before (e.g. the pause menu's button).
+        SelectDefault();
     }
     
     public void CloseJournal()
     {
-        PlayerID.UnlockMovement();
-        Time.timeScale = 1.0f;
-        
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        
         gameObject.GetComponent<Canvas>().enabled = false;
+        InputManager.Instance.SetMenuOpen(this, false);
+
+        // Opened from the pause menu: stay paused underneath.
+        if (InputManager.Instance.Mode == InputMode.Gameplay)
+        {
+            PlayerID.UnlockMovement();
+            Time.timeScale = 1.0f;
+        }
+        
         AudioManager.PlayOneShot(AudioEvents.Journal.JournalClose);
     }
 
@@ -180,6 +219,7 @@ public class JournalUI : MonoBehaviour
             HideAllSlots();
             leftArrow.interactable = false;
             rightArrow.interactable = false;
+            if (IsOpen) SelectDefault();
             return;
         }
 
@@ -201,6 +241,46 @@ public class JournalUI : MonoBehaviour
 
         leftArrow.interactable = currentPage > 0;
         rightArrow.interactable = currentPage < pages.Count - 1;
+
+        // Only grab selection while the journal is open; Refresh() also runs in the background
+        // when a transcript unlocks and must not steal selection from another menu.
+        if (IsOpen) SelectDefault();
+    }
+
+    /// <summary>First unlocked transcript, else an arrow, else the exit button.</summary>
+    private void SelectDefault()
+    {
+        GameObject target = null;
+        foreach (var slot in transcriptSlots)
+        {
+            if (slot.button.gameObject.activeInHierarchy && slot.button.interactable)
+            {
+                target = slot.button.gameObject;
+                break;
+            }
+        }
+        if (target == null && rightArrow.interactable) target = rightArrow.gameObject;
+        if (target == null && leftArrow.interactable) target = leftArrow.gameObject;
+        if (target == null) target = exitButton.gameObject;
+
+        UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(target);
+    }
+
+    private bool IsValidSelection(GameObject selected)
+    {
+        if (selected == null || !selected.activeInHierarchy) return false;
+        if (!selected.transform.IsChildOf(transform)) return false; // e.g. still on a hidden pause/transcript button
+        var selectable = selected.GetComponent<Selectable>();
+        return selectable != null && selectable.IsInteractable();
+    }
+
+    private void Update()
+    {
+        // Safety net for controller players: if selection was lost (background click, a button
+        // got disabled or hidden), put it back so navigation keeps working.
+        if (!IsOpen || !IsTop || !InputManager.Instance.UsingGamepad) return;
+        var es = UnityEngine.EventSystems.EventSystem.current;
+        if (es != null && !IsValidSelection(es.currentSelectedGameObject)) SelectDefault();
     }
 
     private void DrawSlots(MissionData mission)
@@ -211,30 +291,17 @@ public class JournalUI : MonoBehaviour
                              $"but only {transcriptSlots.Count} slots exist. Extra transcripts won't be shown.");
         }
 
-        bool firstSlot = true;
-        
         for (int i = 0; i < transcriptSlots.Count; i++)
         {
             TranscriptSlot slot = transcriptSlots[i];
             ATranscriptEntry transcript = i < mission.Transcripts.Count ? mission.Transcripts[i] : null;
             bool visible = transcript != null && Journal.instance.IsTranscriptUnlocked(transcript);
 
-            if (visible && firstSlot)
-            {
-                firstSlot = false;
-                slot.button.Select();
-            }
-            
             SetSlotVisible(slot, visible);
             if (!visible) continue;
 
             if (slot.buttonLabel != null)
                 slot.buttonLabel.text = transcript.Title;
-        }
-
-        if (firstSlot)
-        {
-            exitButton.Select();
         }
     }
 
@@ -259,6 +326,7 @@ public class JournalUI : MonoBehaviour
         ATranscriptEntry transcript = mission.Transcripts[slotIndex];
         if (transcript == null || !Journal.instance.IsTranscriptUnlocked(transcript)) return;
 
+        selectedBeforeTranscript = transcriptSlots[slotIndex].button.gameObject;
         transcript.OpenUI();
         openedTranscript = true;
         currentOpen = transcript;
@@ -269,5 +337,9 @@ public class JournalUI : MonoBehaviour
     {
         openedTranscript = false;
         currentOpen.OnTranscriptClosed.RemoveListener(TranscriptClosed);
+
+        // Put controller selection back on the slot that opened the transcript.
+        if (selectedBeforeTranscript != null && selectedBeforeTranscript.activeInHierarchy)
+            UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(selectedBeforeTranscript);
     }
 }

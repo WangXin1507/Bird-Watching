@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering.HighDefinition;
 using UnityEngine.UI;
 
@@ -39,7 +40,7 @@ public class InspectionManager : MonoBehaviour
     [SerializeField] private bool invertY;
 
     [Header("Behaviour")]
-    [Tooltip("Pressing Interact (E / gamepad West) again closes the menu.")]
+    [Tooltip("Pressing Interact (E / gamepad West) again closes the menu. Cancel (B / Esc) always does.")]
     [SerializeField] private bool closeOnInteract = true;
     [Tooltip("Pressing Pause closes the menu (the pause menu ignores that press while inspecting).")]
     [SerializeField] private bool closeOnPause = true;
@@ -63,8 +64,7 @@ public class InspectionManager : MonoBehaviour
     private RenderTexture renderTexture;
 
     private bool prevMoveEnabled, prevLookEnabled, prevInteractEnabled;
-    private CursorLockMode prevCursorLock;
-    private bool prevCursorVisible;
+    private GameObject prevSelected;
     private float prevTimeScale = 1f;
     private bool prevPlayerMovementEnabled, prevPlayerInteractionEnabled, prevCameraLookEnabled;
     private int openedFrame = -1;
@@ -145,8 +145,13 @@ public class InspectionManager : MonoBehaviour
         DestroyInstance();
         ExitInspectState();
 
+        InspectableData closed = Current;
         Current = null;
         Closed?.Invoke();
+
+        // Lets the journal know its "transcript" closed (it opened this via OpenUI), so it
+        // clears openedTranscript and puts selection back on the slot.
+        if (closed != null) closed.OnTranscriptClosed?.Invoke();
     }
 
     public void Toggle(InspectableData data)
@@ -163,14 +168,15 @@ public class InspectionManager : MonoBehaviour
 
         InputManager input = InputManager.Instance;
 
-        // Polled here (after this frame's input callbacks) rather than via events:
-        // InteractClicked is blocked while interaction is locked, and closing inside the
-        // callback would unlock input mid-dispatch so the same E press re-opens the menu.
-        if (Time.frameCount != openedFrame && input.Actions != null)
+        // Polled here (after this frame's input callbacks) rather than via events, so the press
+        // that closes this can't also reach the menu underneath (journal Cancel, pause menu).
+        // Inspection is a menu, so these are UI-map actions.
+        if (Time.frameCount != openedFrame && input.Actions != null && input.IsTopMenu(this))
         {
-            var player = input.Actions.Player;
-            if ((closeOnInteract && player.Interact.WasPressedThisFrame()) ||
-                (closeOnPause && player.Pause.WasPressedThisFrame()))
+            var ui = input.Actions.UI;
+            if (ui.Cancel.WasPressedThisFrame() ||
+                (closeOnInteract && ui.Interact.WasPressedThisFrame()) ||
+                (closeOnPause && ui.Pause.WasPressedThisFrame()))
             {
                 Close();
                 return;
@@ -293,9 +299,6 @@ public class InspectionManager : MonoBehaviour
 
     private void EnterInspectState()
     {
-        prevCursorLock = Cursor.lockState;
-        prevCursorVisible = Cursor.visible;
-
         InputManager input = InputManager.Instance;
         if (input != null)
         {
@@ -330,16 +333,37 @@ public class InspectionManager : MonoBehaviour
             Time.timeScale = 0f;
         }
 
-        if (unlockCursorWhileOpen)
+        // Register as a menu: switches to the UI map (whose Look action feeds rawLookVector)
+        // and makes B / pause / journal treat this as the top menu.
+        if (input != null) input.SetMenuOpen(this, true);
+
+        // Don't let the stick navigate (or A press) buttons hidden behind the panel, e.g. the journal's.
+        if (EventSystem.current != null)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            prevSelected = EventSystem.current.currentSelectedGameObject;
+            EventSystem.current.SetSelectedGameObject(null);
         }
+
+        // SetMenuOpen unlocked the cursor for menus; lock it again unless asked not to so mouse
+        // movement rotates the object without the pointer leaving the window.
+        Cursor.lockState = unlockCursorWhileOpen ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = unlockCursorWhileOpen;
     }
 
     private void ExitInspectState()
     {
-        if (pauseWorld)
+        InputManager input = InputManager.Instance;
+        if (input != null)
+        {
+            input.SetMenuOpen(this, false);
+            // Still under another menu (journal): mode didn't change, so restore its cursor ourselves.
+            // Otherwise SetMenuOpen already switched back to gameplay and locked it.
+            if (input.AnyMenuOpen) input.RefreshCursor();
+        }
+        bool underMenu = input != null && input.AnyMenuOpen;
+
+        // Opened from the journal: keep the world frozen underneath it.
+        if (pauseWorld && !underMenu)
             Time.timeScale = prevTimeScale > 0f ? prevTimeScale : 1f;
 
         if (PlayerID.playerMovement) PlayerID.playerMovement.enabled = prevPlayerMovementEnabled;
@@ -347,11 +371,11 @@ public class InspectionManager : MonoBehaviour
         if ((object)PlayerID.cameraLook is Behaviour cameraLook && cameraLook)
             cameraLook.enabled = prevCameraLookEnabled;
 
-        InputManager input = InputManager.Instance;
         if (input != null)
             input.LockInputs(!prevMoveEnabled, !prevLookEnabled, !prevInteractEnabled);
 
-        Cursor.lockState = prevCursorLock;
-        Cursor.visible = prevCursorVisible;
+        if (underMenu && prevSelected != null && prevSelected.activeInHierarchy && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(prevSelected);
+        prevSelected = null;
     }
 }
