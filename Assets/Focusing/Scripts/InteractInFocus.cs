@@ -15,7 +15,7 @@ public class InteractInFocus : MonoBehaviour
     [Tooltip("Optional. Shown while the focus cursor is over this (keep it inactive by default).")]
     [SerializeField] private GameObject hoverHighlight;
     [Tooltip("Optional. Where controller aim assist pulls the cursor. Defaults to the collider's centre.")]
-    [SerializeField] private Transform aimPoint;
+    [SerializeField] protected Transform aimPoint;
     public UnityEvent onHoverEnter;
     public UnityEvent onHoverExit;
 

@@ -259,30 +259,69 @@ public class FocusCursor : MonoBehaviour
     private InteractInFocus RaycastTarget(Vector2 screenPos)
     {
         Camera cam = Camera.main;
-        if (cam == null) return null;
 
-        Ray ray = cam.ScreenPointToRay(screenPos);
-        if (!Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, Owner.RaycastMask, QueryTriggerInteraction.Collide))
-            return null;
+        // 3D: the first collider hit. A non-target in front blocks other 3D targets, as before.
+        InteractInFocus first3D = null;
+        float dist3D = Mathf.Infinity;
+        if (cam != null)
+        {
+            Ray ray = cam.ScreenPointToRay(screenPos);
+            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, Owner.RaycastMask, QueryTriggerInteraction.Collide))
+            {
+                first3D = hit.collider.GetComponentInParent<InteractInFocus>();
+                dist3D = hit.distance;
+            }
+        }
+        bool valid3D = IsValidTarget(first3D);
 
-        InteractInFocus t = hit.collider.GetComponentInParent<InteractInFocus>();
-        return t != null && t.focusableManager == Owner && t.CanSelect ? t : null;
+        // UI: the top-most InteractInFocus2D under the cursor.
+        InteractInFocus2D bestUI = null;
+        float distUI = Mathf.Infinity;
+        foreach (InteractInFocus t in targets)
+        {
+            if (!(t is InteractInFocus2D ui) || !IsValidTarget(ui)) continue;
+            if (!ui.ContainsScreenPoint(screenPos, out float d)) continue;
+
+            int order = bestUI == null ? 1 : ui.CompareDrawOrder(bestUI);
+            if (order > 0 || (order == 0 && d < distUI))
+            {
+                bestUI = ui;
+                distUI = d;
+            }
+        }
+
+        // UI isn't blocked by plain 3D colliders (e.g. the easel's interact trigger), only by a closer 3D target.
+        if (bestUI != null && !(valid3D && dist3D < distUI)) return bestUI;
+        return valid3D ? first3D : null;
     }
+
+    private bool IsValidTarget(InteractInFocus t) => t != null && t.focusableManager == Owner && t.CanSelect;
 
     private bool TryGetNearestTarget(Vector2 from, float maxDistance, out Vector2 screenPoint)
     {
         screenPoint = from;
         Camera cam = Camera.main;
-        if (cam == null) return false;
 
         float best = maxDistance * maxDistance;
         bool found = false;
         foreach (var t in targets)
         {
             if (t == null || !t.isActiveAndEnabled || !t.CanSelect) continue;
-            Vector3 sp = cam.WorldToScreenPoint(t.AimPoint);
-            if (sp.z <= 0f) continue; // behind the camera
-            float d = ((Vector2)sp - from).sqrMagnitude;
+
+            Vector2 sp;
+            if (t is InteractInFocus2D ui)
+            {
+                if (!ui.TryGetAimScreenPoint(out sp)) continue;
+            }
+            else
+            {
+                if (cam == null) continue;
+                Vector3 p = cam.WorldToScreenPoint(t.AimPoint);
+                if (p.z <= 0f) continue; // behind the camera
+                sp = p;
+            }
+
+            float d = (sp - from).sqrMagnitude;
             if (d < best)
             {
                 best = d;
