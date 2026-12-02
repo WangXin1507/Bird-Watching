@@ -5,7 +5,7 @@
 			<value>JournalFlip</value>
 		</property>
 		<property name="outputFormat">
-			<value>1</value>
+			<value>0</value>
 		</property>
 		<relationship name="folder">
 			<destination>{22a5b849-d284-49c9-a6b3-4b5078075bb5}</destination>
@@ -72,6 +72,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{d1822a47-7cf6-406b-ac95-a6563e2b5a6f}">
+		<property name="volume">
+			<value>7.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{61f2a772-6eff-43fa-91c5-456fcd504517}</destination>
 		</relationship>
@@ -87,7 +90,6 @@
 			<value>1</value>
 		</property>
 		<relationship name="sounds">
-			<destination>{54654a84-3890-461a-85b3-f905086cefc4}</destination>
 			<destination>{b9f23031-5ff4-4aad-80ed-702bdaf647fd}</destination>
 		</relationship>
 	</object>
@@ -104,20 +106,12 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{d6ae0c8e-5e18-42bc-ac92-b1b9dbcacede}" />
-	<object class="SingleSound" id="{54654a84-3890-461a-85b3-f905086cefc4}">
-		<property name="startOffset">
-			<value>25</value>
-		</property>
-		<property name="volume">
-			<value>-80</value>
-		</property>
-		<relationship name="audioFile">
-			<destination>{e2b018be-0300-46db-adf1-dfa85572574e}</destination>
-		</relationship>
-	</object>
 	<object class="SingleSound" id="{b9f23031-5ff4-4aad-80ed-702bdaf647fd}">
 		<property name="startOffset">
 			<value>31</value>
+		</property>
+		<property name="volume">
+			<value>-4</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{9a63765b-df00-42f5-9fbf-ca2a6d3e12b4}</destination>
@@ -126,11 +120,17 @@
 	<object class="MixerBusFader" id="{e935ce62-c265-4a98-b413-ff220ce3635a}" />
 	<object class="MixerBusFader" id="{9f970a8a-f392-4b3b-b409-3e34644e4f2e}" />
 	<object class="ThreeEQEffect" id="{b9870436-f949-4dec-9cc1-49ab35818165}">
+		<property name="lowGain">
+			<value>4</value>
+		</property>
 		<property name="midGain">
-			<value>2.5</value>
+			<value>6</value>
 		</property>
 		<property name="highGain">
-			<value>-2.5</value>
+			<value>-3.5</value>
+		</property>
+		<property name="highCrossover">
+			<value>520</value>
 		</property>
 	</object>
 </objects>

@@ -69,7 +69,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{f15fe1bc-bbac-4933-ae52-e59240c44a9e}">
 		<property name="volume">
-			<value>-7</value>
+			<value>5</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{ce6531f8-9540-42e4-a8c0-a8576970d118}</destination>
@@ -85,8 +85,12 @@
 		</relationship>
 	</object>
 	<object class="MultiSound" id="{b018fd3e-2469-4c09-88e9-d32bd33d3498}">
+		<property name="playbackMode">
+			<value>1</value>
+		</property>
 		<relationship name="sounds">
 			<destination>{3a5e0693-a394-45f9-b5b4-0361d9191b3b}</destination>
+			<destination>{bd640551-4a1c-4d19-9aa9-6c48b8b350e3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{b19c2568-4315-4d6b-948b-9e9bce022d6e}">
@@ -114,27 +118,38 @@
 		<property name="startOffset">
 			<value>17.5</value>
 		</property>
+		<property name="volume">
+			<value>-80</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{142cf006-564a-4f0b-a823-8edc15420c00}</destination>
+		</relationship>
+	</object>
+	<object class="SingleSound" id="{bd640551-4a1c-4d19-9aa9-6c48b8b350e3}">
+		<property name="startOffset">
+			<value>46</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{1ba84185-c9c6-4fe2-bfe6-6acb613d172f}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{5b622c1e-b835-4c14-980d-f53fa3884dda}" />
 	<object class="MixerBusFader" id="{b45a388a-da48-47bb-b717-3d4185ead993}" />
 	<object class="ThreeEQEffect" id="{8910ff04-7774-4698-8cf9-50059303cc39}">
 		<property name="lowGain">
-			<value>-1.5</value>
+			<value>-0.5</value>
 		</property>
 		<property name="midGain">
-			<value>-11.5</value>
+			<value>5</value>
 		</property>
 		<property name="highGain">
-			<value>-5.5</value>
+			<value>1.5</value>
 		</property>
 		<property name="lowCrossover">
-			<value>55</value>
+			<value>10</value>
 		</property>
 		<property name="highCrossover">
-			<value>7500</value>
+			<value>10</value>
 		</property>
 		<property name="crossoverSlope">
 			<value>0</value>

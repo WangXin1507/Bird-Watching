@@ -31,16 +31,32 @@ public class DiaryUI : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        InputManager.Instance.CancelClicked += OnCancel;
+    }
+
+    private void OnDestroy()
+    {
+        if (InputManager.Instance != null) InputManager.Instance.CancelClicked -= OnCancel;
+        if (Instance == this) Instance = null;
+    }
+
+    private void OnCancel()
+    {
+        if (gameObject.GetComponent<Canvas>().enabled && InputManager.Instance.IsInputTarget(this))
+            CloseDiary();
+    }
+
     public void DrawAndOpenDiaryUI(DiaryData context, bool back = true)
     {
         backToGame = back;
         
         PlayerID.LockMovement();
         Time.timeScale = 0.0f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
         
         gameObject.GetComponent<Canvas>().enabled = true;
+        InputManager.Instance.SetMenuOpen(this, true);
         
         title.text = context.diaryTitle;
         leftText.text = context.leftTextBox;
@@ -65,16 +81,14 @@ public class DiaryUI : MonoBehaviour
     
     public void CloseDiary()
     {
-        if (backToGame)
+        gameObject.GetComponent<Canvas>().enabled = false;
+        InputManager.Instance.SetMenuOpen(this, false);
+
+        if (backToGame && InputManager.Instance.Mode == InputMode.Gameplay)
         {
             PlayerID.UnlockMovement();
             Time.timeScale = 1.0f;
-        
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
         }
-        
-        gameObject.GetComponent<Canvas>().enabled = false;
 
         _diaryData.OnTranscriptClosed?.Invoke();
     }

@@ -114,10 +114,13 @@
 	</object>
 	<object class="SingleSound" id="{5745db53-665a-436e-bb94-32e09bee0c2a}">
 		<property name="startOffset">
-			<value>16</value>
+			<value>22</value>
 		</property>
 		<property name="volume">
-			<value>6.5</value>
+			<value>6</value>
+		</property>
+		<property name="pitch">
+			<value>4</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{b32f9f51-d26f-4b92-a137-480695dabe63}</destination>

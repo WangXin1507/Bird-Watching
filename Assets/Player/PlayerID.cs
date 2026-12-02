@@ -10,8 +10,20 @@ public class PlayerID
     private static bool paused = false;
     private static Vector3 velocity = Vector3.zero;
     
+    public static bool IsMovementLocked => paused;
+
+    /// <summary>Static state survives scene loads; call when a new player spawns.</summary>
+    public static void ResetLockState()
+    {
+        paused = false;
+        velocity = Vector3.zero;
+    }
+
     public static void LockMovement()
     {
+        // Already locked (e.g. journal opened from the pause menu, transcript from the journal):
+        // locking again would overwrite the saved velocity with the zero we set last time.
+        if (paused) return;
         //Time.timeScale = 0;
         playerMovement.enabled = false;
         playerInteraction.enabled = false;

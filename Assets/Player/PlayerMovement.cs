@@ -185,6 +185,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         PlayerID.playerMovement = this;
+        PlayerID.ResetLockState(); // don't inherit a lock left over from quitting while paused
 
         rb = GetComponent<Rigidbody>();
         headingYaw = transform.eulerAngles.y;
