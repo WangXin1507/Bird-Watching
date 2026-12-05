@@ -188,6 +188,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExampleGrabbable
   requiredTranscripts: []
   highlightMaterial: {fileID: 2100000, guid: 12c58374b3e176b4386867769b9c3663, type: 2}
+  setupMaterialsOnAwake: 0
   grabSound:
     Guid:
       Data1: -2076539054
@@ -209,3 +210,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemComponent
   data: {fileID: 0}
+  overrideHandlePos: 1
