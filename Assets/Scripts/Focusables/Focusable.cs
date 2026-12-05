@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using Sirenix.Utilities;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 
 
@@ -79,6 +80,7 @@ public class Focusable : MonoBehaviour, IFocusable
             }
 
             // Copy any original properties to the new material
+            HDMaterial.SetAlphaClipping(newMat, true);
             if (originalMat.HasFloat("_Smoothness")) newMat.SetFloat("_Smoothness", originalMat.GetFloat("_Smoothness"));
             if (originalMat.HasFloat("_Metallic")) newMat.SetFloat("_Metallic", originalMat.GetFloat("_Metallic"));
 
