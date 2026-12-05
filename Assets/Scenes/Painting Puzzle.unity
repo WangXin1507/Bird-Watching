@@ -5317,7 +5317,7 @@ Transform:
   m_GameObject: {fileID: 237121234}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -63.139683, y: 1.651, z: 4.14}
+  m_LocalPosition: {x: -2.9, y: 1.651, z: -4.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5326,6 +5326,8 @@ Transform:
   - {fileID: 1566498330}
   - {fileID: 628780119}
   - {fileID: 749005348}
+  - {fileID: 1683504494}
+  - {fileID: 777301445}
   - {fileID: 581914046}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -15209,6 +15211,14 @@ PrefabInstance:
       value: Painting Puzzle Desk
       objectReference: {fileID: 0}
     - target: {fileID: -1460397703151362895, guid: 1f36659cdda4f454283322bd4cf60c34, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1460397703151362895, guid: 1f36659cdda4f454283322bd4cf60c34, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -1460397703151362895, guid: 1f36659cdda4f454283322bd4cf60c34, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -15246,6 +15256,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1460397703151362895, guid: 1f36659cdda4f454283322bd4cf60c34, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1460397703151362895, guid: 1f36659cdda4f454283322bd4cf60c34, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -20443,7 +20457,7 @@ GameObject:
   - component: {fileID: 749005350}
   - component: {fileID: 749005349}
   m_Layer: 7
-  m_Name: Torn Painting Pieces (pickup)
+  m_Name: Torn Painting Pieces (pickup) (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20458,7 +20472,7 @@ Transform:
   m_GameObject: {fileID: 749005347}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.00000011920929, y: -0.8979473, z: -0.86462796}
+  m_LocalPosition: {x: -0.366, y: -0.8979473, z: -0.924}
   m_LocalScale: {x: 0.22, y: 0.01, z: 0.16}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -20486,8 +20500,23 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  puzzleId: TornPainting
+  puzzleId: TornPainting1
   pieceCount: 9
+  puzzle: {fileID: 0}
+  pileScale: 1
+  pileRadius: 0.05
+  layerHeight: 0.0015
+  maxTilt: 4
+  pileSeed: 0
+  hideOwnRenderer: 1
+  fitColliderToPile: 1
+  fallbackMaterial: {fileID: 0}
+  fallbackPainting: {fileID: 0}
+  fallbackPaintingSize: {x: 0.48, y: 0.36}
+  fallbackColumns: 3
+  fallbackRows: 3
+  fallbackTearSeed: 11
+  fadeDuration: 0.6
 --- !u!23 &749005350
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21275,6 +21304,158 @@ Transform:
   - {fileID: 1977266757}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &777301444
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 777301445}
+  - component: {fileID: 777301449}
+  - component: {fileID: 777301448}
+  - component: {fileID: 777301447}
+  - component: {fileID: 777301446}
+  m_Layer: 7
+  m_Name: Torn Painting Pieces (pickup) (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &777301445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777301444}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.285, y: -0.8979473, z: -1.246}
+  m_LocalScale: {x: 0.22, y: 0.01, z: 0.16}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237121235}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &777301446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777301444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906a8f24c965de249bdac678bff0e9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintingPiecePickup
+  requiredTranscripts: []
+  highlightMaterial: {fileID: 2100000, guid: b0572dddfe2661444953b7cb980e4e16, type: 2}
+  setupMaterialsOnAwake: 1
+  interactSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  puzzleId: TornPainting3
+  pieceCount: 9
+  puzzle: {fileID: 0}
+  pileScale: 1
+  pileRadius: 0.05
+  layerHeight: 0.0015
+  maxTilt: 4
+  pileSeed: 0
+  hideOwnRenderer: 1
+  fitColliderToPile: 1
+  fallbackMaterial: {fileID: 0}
+  fallbackPainting: {fileID: 0}
+  fallbackPaintingSize: {x: 0.48, y: 0.36}
+  fallbackColumns: 3
+  fallbackRows: 3
+  fallbackTearSeed: 11
+  fadeDuration: 0.6
+--- !u!23 &777301447
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777301444}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 3cd27e32f0f036449937cc152602451e, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &777301448
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777301444}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &777301449
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777301444}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &780589445 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7451837181995587750, guid: a93412c1820c5bd4eb88ba743e92b7c2, type: 3}
@@ -29437,6 +29618,8 @@ GameObject:
   - component: {fileID: 1108684770}
   - component: {fileID: 1108684769}
   - component: {fileID: 1108684768}
+  - component: {fileID: 1108684771}
+  - component: {fileID: 1108684772}
   m_Layer: 7
   m_Name: Painting Puzzle Interact
   m_TagString: Untagged
@@ -29472,7 +29655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaintingPuzzle
   focus: {fileID: 0}
-  puzzleId: TornPainting
+  puzzleId: TornPainting1
   skipInventoryCheck: 0
   pieceMaterial: {fileID: 2100000, guid: 87c15743ac936d94486ebaab156830af, type: 2}
   paintingTexture: {fileID: 0}
@@ -29488,6 +29671,7 @@ MonoBehaviour:
   baseHeight: 0.002
   layerStep: 0.0004
   dragLift: 0.01
+  sharedBoard: {fileID: 1231761487}
   connectOnlyWhenComplete: 1
   snapDistance: 0.01693628
   placeDelay: 0.6
@@ -29571,6 +29755,116 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0000015, y: 1.1079473, z: 0.62925875}
   m_Center: {x: 0, y: -0.45397365, z: 0}
+--- !u!114 &1108684771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108684766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab46269b56f4f246ab02af62311df3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintingPuzzle
+  focus: {fileID: 0}
+  puzzleId: TornPainting2
+  skipInventoryCheck: 0
+  pieceMaterial: {fileID: 2100000, guid: 87c15743ac936d94486ebaab156830af, type: 2}
+  paintingTexture: {fileID: 2800000, guid: aaa6e38842129c84fa9ad4e2af37ef4f, type: 3}
+  paintingSize: {x: 0.423407, y: 0.31755525}
+  columns: 3
+  rows: 4
+  tearSeed: 12
+  tearRoughness: 0.55
+  cornerJitter: 0.22
+  edgeBand: 0.012
+  board: {fileID: 1231761486}
+  playArea: {x: 0.4050007, y: 0.22228865}
+  baseHeight: 0.002
+  layerStep: 0.0004
+  dragLift: 0.01
+  sharedBoard: {fileID: 1231761487}
+  connectOnlyWhenComplete: 1
+  snapDistance: 0.01693628
+  placeDelay: 0.6
+  placeDuration: 0.6
+  placeStagger: 0.08
+  lockDuration: 0.7
+  healDuration: 1.1
+  pieceRaycastMask:
+    serializedVersion: 2
+    m_Bits: 439
+  missionOnSolved: {fileID: 0}
+  showOnSolved: []
+  hideOnSolved: []
+  onMissingPieces:
+    m_PersistentCalls:
+      m_Calls: []
+  onPuzzleStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onPieceSnapped:
+    m_PersistentCalls:
+      m_Calls: []
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1108684772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108684766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab46269b56f4f246ab02af62311df3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintingPuzzle
+  focus: {fileID: 0}
+  puzzleId: TornPainting3
+  skipInventoryCheck: 0
+  pieceMaterial: {fileID: 2100000, guid: 87c15743ac936d94486ebaab156830af, type: 2}
+  paintingTexture: {fileID: 2800000, guid: 18b10df73ec600a438c6852c6511acab, type: 3}
+  paintingSize: {x: 0.423407, y: 0.31755525}
+  columns: 3
+  rows: 3
+  tearSeed: 13
+  tearRoughness: 0.55
+  cornerJitter: 0.22
+  edgeBand: 0.012
+  board: {fileID: 1231761486}
+  playArea: {x: 0.4050007, y: 0.22228865}
+  baseHeight: 0.002
+  layerStep: 0.0004
+  dragLift: 0.01
+  sharedBoard: {fileID: 1231761487}
+  connectOnlyWhenComplete: 1
+  snapDistance: 0.01693628
+  placeDelay: 0.6
+  placeDuration: 0.6
+  placeStagger: 0.08
+  lockDuration: 0.7
+  healDuration: 1.1
+  pieceRaycastMask:
+    serializedVersion: 2
+    m_Bits: 439
+  missionOnSolved: {fileID: 0}
+  showOnSolved: []
+  hideOnSolved: []
+  onMissingPieces:
+    m_PersistentCalls:
+      m_Calls: []
+  onPuzzleStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onPieceSnapped:
+    m_PersistentCalls:
+      m_Calls: []
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1110039929
 GameObject:
   m_ObjectHideFlags: 0
@@ -32373,6 +32667,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1231761486}
+  - component: {fileID: 1231761487}
   m_Layer: 0
   m_Name: Board
   m_TagString: Untagged
@@ -32395,6 +32690,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 237121235}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1231761487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1231761485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb65d7e40f8210645bc59664847617c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintingBoard
+  playArea: {x: 0.85, y: 0.45}
+  baseHeight: 0.002
+  layerStep: 0.0004
+  dragLift: 0.01
+  compactAt: 256
 --- !u!1001 &1236984082
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37054,7 +37366,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2188626570381399317, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -34442784
+      value: -34889840
       objectReference: {fileID: 0}
     - target: {fileID: 2204938772551962573, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -45342,7 +45654,7 @@ Transform:
   m_GameObject: {fileID: 1566498329}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0.6885019, z: 0}
+  m_LocalPosition: {x: 0, y: 1.552, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50470,6 +50782,158 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -2872002077274693759, guid: ea585cde9ea68584faa879d31ab5ea65, type: 3}
   m_PrefabInstance: {fileID: 1683469361}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1683504493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1683504494}
+  - component: {fileID: 1683504498}
+  - component: {fileID: 1683504497}
+  - component: {fileID: 1683504496}
+  - component: {fileID: 1683504495}
+  m_Layer: 7
+  m_Name: Torn Painting Pieces (pickup) (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1683504494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683504493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.182, y: -0.8979473, z: -0.924}
+  m_LocalScale: {x: 0.22, y: 0.01, z: 0.16}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237121235}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1683504495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683504493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 906a8f24c965de249bdac678bff0e9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintingPiecePickup
+  requiredTranscripts: []
+  highlightMaterial: {fileID: 2100000, guid: b0572dddfe2661444953b7cb980e4e16, type: 2}
+  setupMaterialsOnAwake: 1
+  interactSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  puzzleId: TornPainting2
+  pieceCount: 12
+  puzzle: {fileID: 0}
+  pileScale: 1
+  pileRadius: 0.05
+  layerHeight: 0.0015
+  maxTilt: 4
+  pileSeed: 0
+  hideOwnRenderer: 1
+  fitColliderToPile: 1
+  fallbackMaterial: {fileID: 0}
+  fallbackPainting: {fileID: 0}
+  fallbackPaintingSize: {x: 0.48, y: 0.36}
+  fallbackColumns: 3
+  fallbackRows: 3
+  fallbackTearSeed: 11
+  fadeDuration: 0.6
+--- !u!23 &1683504496
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683504493}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 47ce2efc28eb1e14ba49049d033c4717, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1683504497
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683504493}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &1683504498
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683504493}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1001 &1685029391
 PrefabInstance:
   m_ObjectHideFlags: 0

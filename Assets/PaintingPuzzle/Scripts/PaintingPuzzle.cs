@@ -178,19 +178,26 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
 
     // ---------- setup
 
+    /// <summary>The tear this puzzle uses. Same settings always give the same pieces (pickup piles use it too).</summary>
+    public TornPaintingGenerator.Settings TearSettings => new TornPaintingGenerator.Settings
+    {
+        size = paintingSize,
+        columns = columns,
+        rows = rows,
+        seed = tearSeed,
+        roughness = tearRoughness,
+        cornerJitter = cornerJitter,
+        subdivisions = 5,
+        edgeBand = edgeBand,
+    };
+
+    public Material PieceMaterial => pieceMaterial;
+    /// <summary>This puzzle's painting, or null to use the material's.</summary>
+    public Texture PaintingTexture => paintingTexture;
+
     private void BuildPieces()
     {
-        var settings = new TornPaintingGenerator.Settings
-        {
-            size = paintingSize,
-            columns = columns,
-            rows = rows,
-            seed = tearSeed,
-            roughness = tearRoughness,
-            cornerJitter = cornerJitter,
-            subdivisions = 5,
-            edgeBand = edgeBand,
-        };
+        TornPaintingGenerator.Settings settings = TearSettings;
 
         int index = 0;
         foreach (TornPaintingGenerator.PieceShape shape in TornPaintingGenerator.Tear(settings))
@@ -596,6 +603,21 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         foreach (PaintingPiece piece in pieces) piece.Group = 0;
         Lock();
     }
+
+#if UNITY_EDITOR
+    // Pickup piles copy this puzzle's tear and painting; refresh their editor previews when it changes
+    // (Puzzle Id, Painting Texture, size, columns/rows, seed...).
+    private void OnValidate()
+    {
+        if (Application.isPlaying) return;
+        UnityEditor.EditorApplication.delayCall += () =>
+        {
+            if (!this || Application.isPlaying) return;
+            foreach (PaintingPiecePickup pickup in FindObjectsByType<PaintingPiecePickup>(FindObjectsInactive.Exclude))
+                pickup.RebuildPreview();
+        };
+    }
+#endif
 
     private void OnDrawGizmosSelected()
     {
