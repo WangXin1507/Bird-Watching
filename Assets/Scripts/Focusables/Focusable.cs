@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using Sirenix.Utilities;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.HighDefinition;
 
 
 
@@ -17,9 +18,19 @@ public class Focusable : MonoBehaviour, IFocusable
     private static readonly int BaseTextureID = Shader.PropertyToID("_BaseTexture");
     private float highlightStrength = 1.0f;
 
+    [Tooltip("Swap renderers to highlight materials at Awake. Turn off when another script " +
+             "(e.g. Trinket) owns the materials first and calls RefreshMaterials() later.")]
+    [SerializeField] private bool setupMaterialsOnAwake = true;
+
+    public bool SetupMaterialsOnAwake
+    {
+        get => setupMaterialsOnAwake;
+        set => setupMaterialsOnAwake = value;
+    }
+
     private void Awake()
     {
-        if (!highlightMaterial) return;
+        if (!highlightMaterial || !setupMaterialsOnAwake) return;
         renderers = GetComponentsInChildren<Renderer>();
         SetupDynamicMaterials();
         SetOutlineIntensity(0f);
@@ -27,7 +38,7 @@ public class Focusable : MonoBehaviour, IFocusable
 
     private void Start()
     {
-        if (!highlightMaterial) return;
+        if (!highlightMaterial || !setupMaterialsOnAwake) return;
         if (highlightMaterials.Count == 0)
         {
             SetupDynamicMaterials();
@@ -37,6 +48,7 @@ public class Focusable : MonoBehaviour, IFocusable
 
     public void RefreshMaterials()
     {
+        if (!highlightMaterial) return;
         highlightMaterials.Clear();
         renderers = GetComponentsInChildren<Renderer>();
         SetupDynamicMaterials();
@@ -68,6 +80,7 @@ public class Focusable : MonoBehaviour, IFocusable
             }
 
             // Copy any original properties to the new material
+            HDMaterial.SetAlphaClipping(newMat, true);
             if (originalMat.HasFloat("_Smoothness")) newMat.SetFloat("_Smoothness", originalMat.GetFloat("_Smoothness"));
             if (originalMat.HasFloat("_Metallic")) newMat.SetFloat("_Metallic", originalMat.GetFloat("_Metallic"));
 
@@ -83,7 +96,7 @@ public class Focusable : MonoBehaviour, IFocusable
         bool canFocus = true;
         foreach (ATranscriptEntry requiredTranscript in requiredTranscripts)
         {
-            canFocus = canFocus && Journal.Instance.IsTranscriptUnlocked(requiredTranscript);
+            canFocus = canFocus && Journal.instance.IsTranscriptUnlocked(requiredTranscript);
         }
         return canFocus;
     }

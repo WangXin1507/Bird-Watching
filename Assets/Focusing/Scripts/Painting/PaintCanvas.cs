@@ -91,8 +91,8 @@ public class PaintCanvas : MonoBehaviour
         foreach (PaintRegion r in regions) r.Locked = true;
 
         if (!completeSound.IsNull) AudioManager.PlayOneShot(completeSound, transform.position);
-        if (missionData != null && Journal.Instance != null)
-            Journal.Instance.CompleteMission(missionData);
+        if (missionData != null && Journal.instance != null)
+            Journal.instance.CompleteMission(missionData);
 
         Completed?.Invoke(this);
         onCompleted?.Invoke();
