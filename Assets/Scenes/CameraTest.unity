@@ -580,8 +580,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1823688464}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.07372522, y: -0.000000007979893, z: -5.8992483e-10, w: 0.99727863}
-  m_LocalPosition: {x: 0, y: 0.17413498, z: -0.33475468}
+  m_LocalRotation: {x: -0.29466745, y: -0.5617177, z: -0.22367245, w: 0.7400102}
+  m_LocalPosition: {x: -29.990883, y: 8.995811, z: 16.861095}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -967,9 +967,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2188626570381399317, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2188626570381399317, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4341099.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6436297551269534160, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_Name
       value: Game Logic
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466584730472682084, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466584730472682084, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7695001586309461742, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7695001586309461742, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7695001586309461742, guid: 7b945834a0911864f9023aee8044449d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
