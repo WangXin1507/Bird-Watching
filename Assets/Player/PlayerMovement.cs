@@ -43,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float diveAcceleration = 60f;
     [Tooltip("Downward speed cap while diving.")]
     [SerializeField] private float maxDiveSpeed = 35f;
+    [SerializeField] private float takeoffSpeed = 5f;
 
     [Tooltip("How hard vertical speed is pulled back to zero while flying under power with no rise or dive. High = releasing rise stops the climb dead.")]
     [SerializeField] private float verticalStopAcceleration = 60f;
@@ -344,7 +345,7 @@ public class PlayerMovement : MonoBehaviour
         if (launch)
         {
             Vector3 velocity = rb.linearVelocity;
-            rb.linearVelocity = new Vector3(velocity.x, Mathf.Max(velocity.y, maxRiseSpeed), velocity.z);
+            rb.linearVelocity = new Vector3(velocity.x, Mathf.Max(velocity.y, takeoffSpeed), velocity.z);
         }
 
         isGrounded = false;
