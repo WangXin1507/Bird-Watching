@@ -51,7 +51,7 @@ public class InteractInFocus2D : InteractInFocus
         }
 
         // An unreadable texture with a threshold set logs an error every frame, so fall back to the rectangle.
-        image.alphaHitTestMinimumThreshold = 0f;
+        //image.alphaHitTestMinimumThreshold = 0f;
         if (!warnedUnreadable)
         {
             warnedUnreadable = true;
