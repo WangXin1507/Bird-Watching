@@ -14,6 +14,7 @@ namespace BirdWatching.Conversation
         public EventReference audio;
         public float startDelay;
         [OdinSerialize] public Dictionary<string, Sprite> charSprites;
+        [OdinSerialize] public Dictionary<string, bool> charOrientation;
     }
 
     [Serializable]

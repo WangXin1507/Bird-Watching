@@ -16,7 +16,8 @@ namespace BirdWatching.Conversation
         public static ConversationPlayer Instance;
 
         public List<ConversationObject> conversations = new();
-        public ConversationCharacter character;
+        public ConversationCharacter characterL;
+        public ConversationCharacter characterR;
 
         [HideInInspector] public UnityEvent<ConversationObject> OnConversationFinishes = new();
 
@@ -81,11 +82,42 @@ namespace BirdWatching.Conversation
 
             float lastTime = 0;
             var lines = curConvo.lines;
-
+            
             for (lineInConvo = 0; lines != null && lineInConvo < lines.Count; lineInConvo++)
             {
                 var line = lines[lineInConvo];
-                character.SetCharacterSpeech(curConvo.charSprites[line.speaker], line.text);
+                
+                bool orientation = curConvo.charOrientation[line.speaker];
+
+                if (orientation)
+                {
+                    characterL.SetCharacterSpeech(curConvo.charSprites[line.speaker], "");
+                }
+                else
+                {
+                    characterR.SetCharacterSpeech(curConvo.charSprites[line.speaker], "");
+                }
+            }
+            
+            for (lineInConvo = 0; lines != null && lineInConvo < lines.Count; lineInConvo++)
+            {
+                var line = lines[lineInConvo];
+                
+                bool orientation = curConvo.charOrientation[line.speaker];
+
+                if (orientation)
+                {
+                    characterL.SetCharacterSpeech(curConvo.charSprites[line.speaker], line.text);
+                    characterL.FadeInCharacterSpeech();
+                    characterR.FadeOutCharacterSpeech();
+                }
+                else
+                {
+                    characterR.SetCharacterSpeech(curConvo.charSprites[line.speaker], line.text);
+                    characterL.FadeOutCharacterSpeech();
+                    characterR.FadeInCharacterSpeech();
+                }
+                    
 
                 RuntimeManager.StudioSystem.setParameterByName("PhoneVoice", line.isFromPhone ? 1 : 0);
 
@@ -124,9 +156,13 @@ namespace BirdWatching.Conversation
 
             RuntimeManager.StudioSystem.setParameterByName("PhoneVoice", 0);
 
-            if (character != null)
+            if (characterL != null)
             {
-                character.HideCharacterSpeech();
+                characterL.HideCharacterSpeech();
+            }
+            if (characterR != null)
+            {
+                characterR.HideCharacterSpeech();
             }
         }
 
@@ -194,9 +230,13 @@ namespace BirdWatching.Conversation
             }
             Instance = this;
 
-            if (character == null)
+            if (characterL == null)
             {
-                character = GetComponentInChildren<ConversationCharacter>(true);
+                characterL = GetComponentInChildren<ConversationCharacter>(true);
+            }
+            if (characterR == null)
+            {
+                characterR = GetComponentInChildren<ConversationCharacter>(true);
             }
 
             skipButton = GetComponentInChildren<Button>(true);
@@ -205,9 +245,13 @@ namespace BirdWatching.Conversation
                 skipButton.onClick.AddListener(SkipConversationLine);
             }
 
-            if (character != null)
+            if (characterL != null)
             {
-                character.HideCharacterSpeech();
+                characterL.HideCharacterSpeech();
+            }
+            if (characterR != null)
+            {
+                characterR.HideCharacterSpeech();
             }
         }
 
