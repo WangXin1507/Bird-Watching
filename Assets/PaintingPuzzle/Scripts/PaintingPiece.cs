@@ -68,6 +68,40 @@ public class PaintingPiece : MonoBehaviour
         transform.localRotation = Quaternion.identity;
     }
 
+    // Where the piece lies in the board's pile before its puzzle starts (board local XZ, height, yaw).
+    public Vector2 PileCentre { get; private set; }
+    public float PileHeight { get; private set; }
+    public float PileYaw { get; private set; }
+
+    /// <summary>Lays the piece in the pile: its own centre at centre, turned yaw degrees about that centre.</summary>
+    public void SetPilePose(Vector2 centre, float height, float yaw)
+    {
+        PileCentre = centre;
+        PileHeight = height;
+        PileYaw = yaw;
+        SetCentrePose(centre, height, yaw);
+    }
+
+    /// <summary>
+    /// Flight from the pile to Offset: t 0 = in the pile, 1 = landed (flat, unrotated, at landHeight).
+    /// Lifted by arc metres at the middle of the flight.
+    /// </summary>
+    public void ApplyFlightPose(float t, float landHeight, float arc)
+    {
+        Vector2 centre = Vector2.LerpUnclamped(PileCentre, WorldCentre, t);
+        float height = Mathf.LerpUnclamped(PileHeight, landHeight, t) + Mathf.Sin(Mathf.Clamp01(t) * Mathf.PI) * arc;
+        SetCentrePose(centre, height, Mathf.LerpAngle(PileYaw, 0f, t));
+    }
+
+    private void SetCentrePose(Vector2 centre, float height, float yaw)
+    {
+        // The mesh sits around the painting centre, so turn it about the piece's own centre instead.
+        Quaternion rotation = Quaternion.Euler(0f, yaw, 0f);
+        Vector3 pivot = rotation * new Vector3(Centroid.x, 0f, Centroid.y);
+        transform.localPosition = new Vector3(centre.x, height, centre.y) - pivot;
+        transform.localRotation = rotation;
+    }
+
     public void SetColliderEnabled(bool value)
     {
         if (meshCollider) meshCollider.enabled = value;

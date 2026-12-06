@@ -12,6 +12,9 @@ public class Focusable : MonoBehaviour, IFocusable
     // Highlight behavior
     [SerializeField] private Material highlightMaterial;
     private MeshRenderer[] renderers;
+    // The highlight copy made for each renderer (same index), set directly so a fade or other script
+    // that swaps the renderer's materials doesn't get its material cloned by renderer.material.
+    private Material[] highlightMaterials;
     //private List<Material> highlightMaterials = new List<Material>(); // per renderer
     private static readonly int OutlineIntensityID = Shader.PropertyToID("_OutlineIntensity");
     private static readonly int BaseTextureID = Shader.PropertyToID("_BaseTexture");
@@ -20,6 +23,13 @@ public class Focusable : MonoBehaviour, IFocusable
     [Tooltip("Swap renderers to highlight materials at Awake. Turn off when another script " +
              "(e.g. Trinket) owns the materials first and calls RefreshMaterials() later.")]
     [SerializeField] private bool setupMaterialsOnAwake = true;
+
+    /// <summary>For Focusables added at runtime: set this, then call RefreshMaterials().</summary>
+    public Material HighlightMaterial
+    {
+        get => highlightMaterial;
+        set => highlightMaterial = value;
+    }
 
     public bool SetupMaterialsOnAwake
     {
@@ -54,7 +64,9 @@ public class Focusable : MonoBehaviour, IFocusable
 
     private void SetupDynamicMaterials()
     {
-        if (!highlightMaterial) return;
+        highlightMaterials = null;
+        if (!highlightMaterial || renderers == null) return;
+        highlightMaterials = new Material[renderers.Length];
         //{
         //    foreach (MeshRenderer rend in renderers)
         //    {
@@ -64,8 +76,10 @@ public class Focusable : MonoBehaviour, IFocusable
         //    return;
         //}
 
-        foreach (MeshRenderer rend in renderers)
+        for (int i = 0; i < renderers.Length; i++)
         {
+            MeshRenderer rend = renderers[i];
+            if (!rend) continue;
             Material originalMat = rend.sharedMaterial;
             if (!originalMat) continue;
 
@@ -95,6 +109,7 @@ public class Focusable : MonoBehaviour, IFocusable
             newMat.SetTexture(BaseTextureID, tex);
 
             rend.material = newMat;
+            highlightMaterials[i] = newMat;
         }
     }
 
@@ -120,9 +135,15 @@ public class Focusable : MonoBehaviour, IFocusable
 
     private void SetOutlineIntensity(float intensity)
     {
-        foreach (MeshRenderer r in renderers)
+        if (renderers == null) return;
+        for (int i = 0; i < renderers.Length; i++)
         {
-            r.material.SetFloat(OutlineIntensityID, intensity);
+            MeshRenderer r = renderers[i];
+            if (!r) continue; // destroyed since it was cached
+
+            Material highlight = highlightMaterials != null && i < highlightMaterials.Length ? highlightMaterials[i] : null;
+            if (highlight) highlight.SetFloat(OutlineIntensityID, intensity);
+            else r.material.SetFloat(OutlineIntensityID, intensity); // no highlight copy: old behaviour
         }
     }
 }

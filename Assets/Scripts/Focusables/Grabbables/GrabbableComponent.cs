@@ -11,7 +11,7 @@ public class GrabbableComponent : Focusable, IGrabbable
 
     public Transform Grab()
     {
-        AudioManager.PlayOneShot(grabSound, transform.position);
+        if (!grabSound.IsNull) AudioManager.PlayOneShot(grabSound, transform.position);
         return transform;
     }
 }

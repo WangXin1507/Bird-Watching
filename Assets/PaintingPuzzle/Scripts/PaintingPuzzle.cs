@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using FMODUnity;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.Events;
@@ -11,15 +12,17 @@ using UnityEngine.InputSystem;
 /// Puzzle Id, Board area and Painting Texture. Focusing lays out every puzzle the player has
 /// all the pieces for, and each one is solved on its own.
 ///
-/// Flow: interact with the desk -> if the player carries every piece, the camera focuses ->
-/// pieces fade in where they lie on the desk (trinket-style reveal) -> click and drag to arrange ->
+/// Flow (Shared Board): the pieces of every puzzle lie in one pile on the desk -> interact with the pile,
+/// the camera focuses -> each piece flies from the pile to a random spot on the desk -> click and drag to arrange ->
+/// (No Shared Board: interact with the desk, the pieces fade in where they lie, trinket-style reveal.)
 /// a piece dropped close to its correct spot next to a real neighbour snaps and the two
 /// move as one group -> when every piece is in one group, the pieces lock, slide to the
 /// centre and the tears heal into the finished painting.
 /// With "Connect Only When Complete" on, nothing snaps along the way: pieces stay loose until
 /// every piece sits correctly against its neighbours, then they all lock at once.
-/// With a Shared Board (PaintingBoard), several puzzles scatter into one pile on the same board; each
-/// finished painting heals where it was assembled and stays draggable as one piece.
+/// With a Shared Board (PaintingBoard), several puzzles share one pile and one board; each finished
+/// painting heals where it was assembled and stays draggable as one piece. Once every painting is done,
+/// the focus exits and each painting becomes an object the crow can carry.
 /// </summary>
 public class PaintingPuzzle : MonoBehaviour, IFocusGate
 {
@@ -28,11 +31,8 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
     [Tooltip("The desk's FocusingInteract. Leave empty to use the one on this object or a parent.")]
     [SerializeField] private FocusingInteract focus;
 
-    [Header("Inventory")]
-    [Tooltip("Pickups with the same id count towards this puzzle.")]
+    [Tooltip("Names this puzzle (logs, the carryable painting's name).")]
     [SerializeField] private string puzzleId = "TornPainting";
-    [Tooltip("Lets the puzzle start without the pieces. For testing only.")]
-    [SerializeField] private bool skipInventoryCheck = false;
 
     [Header("Painting")]
     [Tooltip("Uses the TornPaper shader. Its _PaintingTex is the painting.")]
@@ -53,6 +53,10 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
     [SerializeField] private Transform board;
     [Tooltip("Half size of the area pieces can be scattered and dragged in, on the board plane.")]
     [SerializeField] private Vector2 playArea = new Vector2(0.45f, 0.28f);
+    [Tooltip("Size (metres, width x height) of the bottom-left corner of the play area where scattered pieces " +
+             "never land (-X / -Z corner). 0 = off. Only affects scattering; pieces can still be dragged there. " +
+             "With a Shared Board, the board's Spawn Deadzone is used instead.")]
+    [SerializeField] private Vector2 spawnDeadzone = new Vector2(0.15f, 0.1f);
     [SerializeField] private float baseHeight = 0.002f;
     [SerializeField] private float layerStep = 0.0004f;
     [SerializeField] private float dragLift = 0.01f;
@@ -79,12 +83,26 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
     [Tooltip("Layers raycast when clicking pieces.")]
     [SerializeField] private LayerMask pieceRaycastMask = ~0;
 
+    [Header("When solved (no Shared Board)")]
+    [Tooltip("Without a Shared Board: once this painting heals, leave the focus and turn the painting into an " +
+             "object the crow can pick up. With a Shared Board, the board's settings are used instead.")]
+    [SerializeField] private bool exitAndMakePickupableWhenDone = true;
+    [SerializeField, Min(0f)] private float doneDelay = 0.6f;
+    [Tooltip("Highlight (outline) material for the finished painting, e.g. Shaders/Materials/BaseGrabbableHighlight. " +
+             "Empty: no outline, and the painting keeps its torn-paper look.")]
+    [SerializeField] private Material pickupHighlightMaterial;
+    [SerializeField, Min(0.01f)] private float pickupMass = 0.3f;
+
+    [Header("Audio")]
+    [Tooltip("FMOD event played where the pieces join each time a piece snaps (with Connect Only When " +
+             "Complete: once, when the whole painting comes together). Empty = silent.")]
+    [SerializeField] private EventReference snapSound;
+
     [Header("Results")]
     [SerializeField] private MissionData missionOnSolved;
     [Tooltip("Turned on when solved, e.g. the painting back in its wall frame.")]
     [SerializeField] private GameObject[] showOnSolved;
     [SerializeField] private GameObject[] hideOnSolved;
-    public UnityEvent onMissingPieces;
     public UnityEvent onPuzzleStarted;
     public UnityEvent onPieceSnapped;
     public UnityEvent onSolved;
@@ -107,11 +125,15 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
     private int NextSortOrder() => sharedBoard ? sharedBoard.NextSortOrder() : ++topOrder;
 
     /// <summary>Finished paintings on a shared board can still be moved around.</summary>
-    private bool CanDrag => CurrentState == State.Playing || (CurrentState == State.Solved && sharedBoard);
+    private bool CanDrag => !IsPickupable && (CurrentState == State.Playing || (CurrentState == State.Solved && sharedBoard));
+
+    /// <summary>True once the finished painting has become a carryable object and left the board.</summary>
+    public bool IsPickupable { get; private set; }
 
     /// <summary>Re-applies every piece's pose (used by PaintingBoard after renumbering the stack).</summary>
     public void RefreshPoses()
     {
+        if (IsPickupable) return; // the pieces now belong to the carryable painting
         foreach (PaintingPiece piece in pieces)
         {
             bool lifted = dragging && piece.Group == dragGroup;
@@ -150,7 +172,6 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         focus.RegisterGate(this);
         focus.onFocused.AddListener(OnFocused);
         focus.onUnfocused.AddListener(OnUnfocused);
-        focus.onFocusRefused.AddListener(OnFocusRefused);
     }
 
     private bool ResolveFocus()
@@ -168,7 +189,6 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
             focus.UnregisterGate(this);
             focus.onFocused.RemoveListener(OnFocused);
             focus.onUnfocused.RemoveListener(OnUnfocused);
-            focus.onFocusRefused.RemoveListener(OnFocusRefused);
         }
         placeDelayTween.Stop();
         foreach (Tween t in runningTweens) t.Stop();
@@ -209,30 +229,27 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
 
             PaintingPiece piece = go.GetComponent<PaintingPiece>();
             piece.Init(this, shape.cell, shape.centroid, TornPaintingGenerator.BuildMesh(shape, settings), pieceMaterial, paintingTexture, index++);
-            go.SetActive(false);
             pieces.Add(piece);
+
+            if (sharedBoard)
+            {
+                // Shared board: the piece lies in the board's pile until the puzzle starts. Not draggable yet.
+                piece.SetColliderEnabled(false);
+                sharedBoard.PlaceInPile(piece);
+            }
+            else go.SetActive(false);
         }
         topOrder = pieces.Count;
     }
 
     // ---------- focus
 
-    private bool HasAllPieces => skipInventoryCheck || PaintingPieceInventory.Has(puzzleId, PieceCount);
-
-    /// <summary>Allows the desk to focus if this puzzle is under way, solved, or ready to start.</summary>
-    public bool CanEnterFocus() => CurrentState != State.NotStarted || HasAllPieces;
-
-    private void OnFocusRefused()
-    {
-        if (CurrentState != State.NotStarted || HasAllPieces) return;
-        Debug.Log($"[PaintingPuzzle] Need {PieceCount} pieces of '{puzzleId}', have {PaintingPieceInventory.Count(puzzleId)}.");
-        onMissingPieces?.Invoke();
-    }
+    /// <summary>Allows the desk to focus until this painting has been turned into a carryable object.</summary>
+    public bool CanEnterFocus() => !IsPickupable;
 
     private void OnFocused()
     {
-        // Other puzzles on the desk may have started the focus; this one waits for its pieces.
-        if (CurrentState != State.NotStarted || !HasAllPieces) return;
+        if (CurrentState != State.NotStarted) return;
         placeDelayTween = Tween.Delay(this, placeDelay, target => target.PlacePieces());
     }
 
@@ -246,15 +263,20 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
 
     private void PlacePieces()
     {
-        if (CurrentState != State.NotStarted || !focus.isFocused || !HasAllPieces) return;
+        if (CurrentState != State.NotStarted || !focus.isFocused) return;
         CurrentState = State.Placing;
-
-        if (!skipInventoryCheck) PaintingPieceInventory.Take(puzzleId, PieceCount);
         onPuzzleStarted?.Invoke();
 
         List<Vector2> targets = ScatterPoints(pieces.Count);
-        List<PaintingPiece> order = pieces.OrderBy(_ => Random.value).ToList();
 
+        if (sharedBoard)
+        {
+            FlyFromPile(targets);
+            sharedBoard.RefreshPile();
+            return;
+        }
+
+        List<PaintingPiece> order = pieces.OrderBy(_ => Random.value).ToList();
         for (int i = 0; i < order.Count; i++)
         {
             PaintingPiece piece = order[i];
@@ -271,6 +293,35 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
             float delay = i * placeStagger;
             runningTweens.Add(Tween.Custom(piece, 0f, 1f, placeDuration, (target, value) => target.SetReveal(value),
                 Ease.InOutSine, startDelay: delay));
+        }
+
+        float total = (order.Count - 1) * placeStagger + placeDuration;
+        runningTweens.Add(Tween.Delay(this, total, target => target.BeginPlay()));
+    }
+
+    /// <summary>
+    /// Shared board: each piece flies from where it lies in the pile to its scatter spot, top of the pile
+    /// first, in an arc. Dragging starts once the last one lands.
+    /// </summary>
+    private void FlyFromPile(List<Vector2> targets)
+    {
+        // Top of the pile leaves first. Targets are random already, so the pairing stays random.
+        List<PaintingPiece> order = pieces.OrderByDescending(p => p.PileHeight).ToList();
+        float arc = sharedBoard.FlyArc;
+
+        for (int i = 0; i < order.Count; i++)
+        {
+            PaintingPiece piece = order[i];
+            piece.Group = i;
+            piece.SortOrder = sharedBoard.NextSortOrder();
+            piece.Offset = targets[i] - piece.Centroid; // where it lands; the flight only poses it on the way
+            piece.SetColliderEnabled(false);
+            piece.SetReveal(1f);
+            piece.gameObject.SetActive(true);
+
+            float landHeight = BaseHeight + piece.SortOrder * LayerStep;
+            runningTweens.Add(Tween.Custom(piece, 0f, 1f, placeDuration,
+                (target, t) => target.ApplyFlightPose(t, landHeight, arc), Ease.InOutSine, startDelay: i * placeStagger));
         }
 
         float total = (order.Count - 1) * placeStagger + placeDuration;
@@ -296,23 +347,7 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         // Shared board: one pile, avoiding pieces and paintings from the other puzzles too.
         if (sharedBoard) return sharedBoard.ScatterPoints(count, new Vector2(marginX, marginY));
 
-        var points = new List<Vector2>(count);
-        Vector2 min = new Vector2(-playArea.x + marginX, -playArea.y + marginY);
-        Vector2 max = new Vector2(playArea.x - marginX, playArea.y - marginY);
-
-        for (int i = 0; i < count; i++)
-        {
-            Vector2 best = Vector2.zero;
-            float bestScore = -1f;
-            for (int attempt = 0; attempt < 40; attempt++)
-            {
-                Vector2 c = new Vector2(Random.Range(min.x, max.x), Random.Range(min.y, max.y));
-                float nearest = points.Count == 0 ? float.MaxValue : points.Min(p => Vector2.Distance(p, c));
-                if (nearest > bestScore) { bestScore = nearest; best = c; }
-            }
-            points.Add(best);
-        }
-        return points;
+        return PaintingBoard.Scatter(count, playArea, new Vector2(marginX, marginY), spawnDeadzone);
     }
 
     // ---------- dragging
@@ -465,14 +500,32 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
             if (AllPlacedCorrectly())
             {
                 foreach (PaintingPiece p in pieces) p.Group = 0;
+                PlaySnapSound(dragGroup);
                 onPieceSnapped?.Invoke();
                 Lock();
             }
             return;
         }
 
-        if (TrySnap(dragGroup)) onPieceSnapped?.Invoke();
+        if (TrySnap(dragGroup))
+        {
+            PlaySnapSound(dragGroup);
+            onPieceSnapped?.Invoke();
+        }
         if (pieces.Select(p => p.Group).Distinct().Count() == 1) Lock();
+    }
+
+    /// <summary>Plays the snap sound at the centre of the group that was just dropped.</summary>
+    private void PlaySnapSound(int group)
+    {
+        if (snapSound.IsNull) return;
+        List<PaintingPiece> dropped = GroupOf(group);
+        if (dropped.Count == 0) dropped = pieces;
+        if (dropped.Count == 0) return;
+
+        Vector3 centre = Vector3.zero;
+        foreach (PaintingPiece p in dropped) centre += p.transform.position;
+        AudioManager.PlayOneShot(snapSound, centre / dropped.Count);
     }
 
     /// <summary>True when every pair of real neighbours sits within snapDistance of its correct spot.</summary>
@@ -592,6 +645,113 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         if (hideOnSolved != null) foreach (GameObject go in hideOnSolved) if (go) go.SetActive(false);
         if (missionOnSolved != null && Journal.instance != null) Journal.instance.CompleteMission(missionOnSolved);
         onSolved?.Invoke();
+
+        // Leave the desk and hand the painting to the crow once nothing is left to assemble.
+        if (sharedBoard) sharedBoard.PuzzleSolved(this);
+        else if (exitAndMakePickupableWhenDone)
+            runningTweens.Add(Tween.Delay(this, doneDelay, target => target.FinishOwnBoard()));
+    }
+
+    private void FinishOwnBoard()
+    {
+        if (CurrentState != State.Solved || IsPickupable) return;
+        if (focus != null && focus.isFocused) focus.ExitFocus();
+        MakePickupable(pickupHighlightMaterial, pickupMass);
+    }
+
+    // ---------- carryable painting
+
+    private static readonly int HighlightTexID = Shader.PropertyToID("_BaseTexture");
+    private static readonly int PaintingTexPropID = Shader.PropertyToID("_PaintingTex");
+    private const int FocusableLayer = 7; // the layer PlayerInteraction looks for focusables on
+
+    /// <summary>
+    /// Turns the finished painting into one object the crow can pick up (GrabbableComponent + Rigidbody +
+    /// BoxCollider on a new root, its pieces as children). The pieces leave the board and can't be dragged any more.
+    /// </summary>
+    public void MakePickupable(Material highlightMaterial, float mass)
+    {
+        if (IsPickupable || CurrentState != State.Solved || pieces.Count == 0) return;
+        IsPickupable = true;
+        if (dragging) EndDrag(false);
+
+        // Root in the middle of the painting, lying like the board, in this puzzle's scene.
+        Bounds world = default;
+        bool any = false;
+        foreach (PaintingPiece piece in pieces)
+        {
+            if (!piece.TryGetComponent(out Renderer r)) continue;
+            if (!any) { world = r.bounds; any = true; }
+            else world.Encapsulate(r.bounds);
+        }
+        var root = new GameObject($"{puzzleId} Painting (carryable)") { layer = FocusableLayer };
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, gameObject.scene);
+        root.transform.SetPositionAndRotation(world.center, board ? board.rotation : transform.rotation);
+
+        // The highlight copy reads _BaseTexture; give it this puzzle's painting through each piece's block.
+        Texture painting = paintingTexture;
+        if (!painting && pieceMaterial && pieceMaterial.HasTexture(PaintingTexPropID)) painting = pieceMaterial.GetTexture(PaintingTexPropID);
+        var block = new MaterialPropertyBlock();
+
+        Bounds local = default;
+        bool anyLocal = false;
+        foreach (PaintingPiece piece in pieces)
+        {
+            piece.transform.SetParent(root.transform, true);
+            // Only the root's box collider: a child collider would join the Rigidbody and catch the desk clicks.
+            if (piece.TryGetComponent(out MeshCollider meshCollider)) Destroy(meshCollider);
+
+            if (piece.TryGetComponent(out MeshRenderer rend))
+            {
+                if (painting)
+                {
+                    rend.GetPropertyBlock(block);
+                    block.SetTexture(HighlightTexID, painting);
+                    rend.SetPropertyBlock(block);
+                }
+            }
+
+            if (piece.TryGetComponent(out MeshFilter filter) && filter.sharedMesh)
+            {
+                Bounds b = filter.sharedMesh.bounds;
+                for (int c = 0; c < 8; c++)
+                {
+                    Vector3 corner = new Vector3(
+                        (c & 1) == 0 ? b.min.x : b.max.x,
+                        (c & 2) == 0 ? b.min.y : b.max.y,
+                        (c & 4) == 0 ? b.min.z : b.max.z);
+                    Vector3 p = root.transform.InverseTransformPoint(piece.transform.TransformPoint(corner));
+                    if (!anyLocal) { local = new Bounds(p, Vector3.zero); anyLocal = true; }
+                    else local.Encapsulate(p);
+                }
+            }
+        }
+
+        var box = root.AddComponent<BoxCollider>();
+        if (anyLocal)
+        {
+            Vector3 size = local.size;
+            size.y = Mathf.Max(size.y, 0.01f); // the painting is paper-thin; give it something to aim at and land on
+            box.center = local.center;
+            box.size = size;
+        }
+
+        var body = root.AddComponent<Rigidbody>();
+        body.mass = mass;
+        body.isKinematic = true; // stays put on the desk until the crow drops it (PlayerInteraction turns physics on)
+        body.useGravity = false;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+
+        // Added after the pieces are children, so its Awake finds their renderers; then the highlight.
+        var grabbable = root.AddComponent<GrabbableComponent>();
+        if (highlightMaterial)
+        {
+            grabbable.HighlightMaterial = highlightMaterial;
+            grabbable.RefreshMaterials();
+        }
+
+        Debug.Log($"[PaintingPuzzle] '{puzzleId}' is now a carryable painting.", root);
     }
 
     // ---------- editor
@@ -604,21 +764,6 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         Lock();
     }
 
-#if UNITY_EDITOR
-    // Pickup piles copy this puzzle's tear and painting; refresh their editor previews when it changes
-    // (Puzzle Id, Painting Texture, size, columns/rows, seed...).
-    private void OnValidate()
-    {
-        if (Application.isPlaying) return;
-        UnityEditor.EditorApplication.delayCall += () =>
-        {
-            if (!this || Application.isPlaying) return;
-            foreach (PaintingPiecePickup pickup in FindObjectsByType<PaintingPiecePickup>(FindObjectsInactive.Exclude))
-                pickup.RebuildPreview();
-        };
-    }
-#endif
-
     private void OnDrawGizmosSelected()
     {
         Transform b = sharedBoard ? sharedBoard.transform : board ? board : transform;
@@ -628,6 +773,7 @@ public class PaintingPuzzle : MonoBehaviour, IFocusGate
         {
             Gizmos.color = new Color(0.4f, 0.9f, 0.6f, 0.9f);
             Gizmos.DrawWireCube(Vector3.zero, new Vector3(playArea.x * 2f, 0f, playArea.y * 2f));
+            PaintingBoard.DrawDeadzoneGizmo(playArea, spawnDeadzone);
         }
         Gizmos.color = new Color(1f, 0.8f, 0.3f, 0.9f);
         Gizmos.DrawWireCube(Vector3.zero, new Vector3(paintingSize.x, 0f, paintingSize.y));
