@@ -87,15 +87,15 @@ namespace BirdWatching.Conversation
             {
                 var line = lines[lineInConvo];
                 
-                bool orientation = curConvo.charOrientation[line.speaker];
+                bool orientation = curConvo.characters[line.speaker].orientation;
 
                 if (orientation)
                 {
-                    characterL.SetCharacterSpeech(curConvo.charSprites[line.speaker], "");
+                    characterL.SetCharacterSpeech(curConvo.characters[line.speaker].sprite, "", line.speaker, curConvo.characters[line.speaker].color);
                 }
                 else
                 {
-                    characterR.SetCharacterSpeech(curConvo.charSprites[line.speaker], "");
+                    characterR.SetCharacterSpeech(curConvo.characters[line.speaker].sprite, "", line.speaker, curConvo.characters[line.speaker].color);
                 }
             }
             
@@ -103,17 +103,17 @@ namespace BirdWatching.Conversation
             {
                 var line = lines[lineInConvo];
                 
-                bool orientation = curConvo.charOrientation[line.speaker];
+                bool orientation = curConvo.characters[line.speaker].orientation;
 
                 if (orientation)
                 {
-                    characterL.SetCharacterSpeech(curConvo.charSprites[line.speaker], line.text);
+                    characterL.SetCharacterSpeech(curConvo.characters[line.speaker].sprite, line.text, line.speaker, curConvo.characters[line.speaker].color);
                     characterL.FadeInCharacterSpeech();
                     characterR.FadeOutCharacterSpeech();
                 }
                 else
                 {
-                    characterR.SetCharacterSpeech(curConvo.charSprites[line.speaker], line.text);
+                    characterR.SetCharacterSpeech(curConvo.characters[line.speaker].sprite, line.text, line.speaker, curConvo.characters[line.speaker].color);
                     characterL.FadeOutCharacterSpeech();
                     characterR.FadeInCharacterSpeech();
                 }

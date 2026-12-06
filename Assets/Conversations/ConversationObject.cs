@@ -13,8 +13,7 @@ namespace BirdWatching.Conversation
         public List<ConversationLine> lines;
         public EventReference audio;
         public float startDelay;
-        [OdinSerialize] public Dictionary<string, Sprite> charSprites;
-        [OdinSerialize] public Dictionary<string, bool> charOrientation;
+        [OdinSerialize] public Dictionary<string, CharacterDefinition> characters;
     }
 
     [Serializable]
@@ -24,5 +23,13 @@ namespace BirdWatching.Conversation
         public string text;
         public bool isFromPhone;
         public float timeStamp;
+    }
+
+    [Serializable]
+    public class CharacterDefinition
+    {
+        public Sprite sprite;
+        public bool orientation;
+        public Color color;
     }
 }
