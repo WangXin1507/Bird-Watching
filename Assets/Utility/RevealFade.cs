@@ -3,7 +3,6 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using PrimeTween;
 using UnityEngine;
-using UnityEngine.Rendering.HighDefinition;
 
 /// <summary>
 /// Fades any GameObject out or in with the trinket reveal shader, from anywhere, without a component.
@@ -273,8 +272,6 @@ public static class RevealFade
     private static Material CreateInstance(Material reveal, Material source)
     {
         var instance = new Material(reveal) { name = $"{reveal.name} (fade)" };
-        // Make sure HDRP's alpha-clip keywords/passes match the material settings, as Trinket does.
-        HDMaterial.ValidateMaterial(instance);
         if (!source) return instance;
 
         if (source.HasColor(TargetColor) && instance.HasColor(TargetColor))

@@ -1,0 +1,102 @@
+HDRP -> URP migration  12/6/2026 12:07:39 AM
+Materials 1, lights 25, cameras 8, HDRP components removed 38, volumes re-pointed 3, prefabs saved 0, scenes saved 8.
+
+Found 376 HDRP component scripts to look for.
+Reusing Assets/Settings/URP/URP_Asset.asset
+Graphics + 3 quality levels (High Fidelity, Balanced, Performant) -> URP_Asset
+Skybox: Assets/Fantasy Skybox FREE/Cubemaps/Classic/FS000_Day_01.mat
+
+== Materials
+  HDRP/ArnoldStandardSurface/ArnoldStandardSurface -> Shader Graphs/ArnoldStandardSurfaceTransparent Assets/3D_Art/Organic/Trees/pine_mat.mat
+
+== Prefabs
+
+== Scenes
+  camera  Assets/Scenes/CameraTest.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/CameraTest.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/CameraTest.unity :: Sun  Directional  130000 -> 1.69
+  remove  Assets/Scenes/CameraTest.unity :: Sun  HDAdditionalLightData
+  volume  Assets/Scenes/CameraTest.unity :: Sky and Fog Volume  SkyandFogSettingsProfile -> URP_GlobalVolumeProfile
+  remove  Assets/Scenes/CameraTest.unity :: StaticLightingSky  StaticLightingSky
+  sky     Assets/Scenes/CameraTest.unity -> FS000_Day_01
+  camera  Assets/Scenes/CutsceneTest.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/CutsceneTest.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/CutsceneTest.unity :: Directional Light  Directional  100000 -> 1.3
+  remove  Assets/Scenes/CutsceneTest.unity :: Directional Light  HDAdditionalLightData
+  light   Assets/Scenes/CutsceneTest.unity :: Point Light  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/CutsceneTest.unity :: Point Light  HDAdditionalLightData
+  light   Assets/Scenes/CutsceneTest.unity :: Point Light (1)  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/CutsceneTest.unity :: Point Light (1)  HDAdditionalLightData
+  light   Assets/Scenes/CutsceneTest.unity :: Point Light (2)  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/CutsceneTest.unity :: Point Light (2)  HDAdditionalLightData
+  sky     Assets/Scenes/CutsceneTest.unity -> FS000_Day_01
+  volume  Assets/Scenes/CutsceneTest.unity :: added Global Volume (URP)
+  camera  Assets/Scenes/House 1.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/House 1.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/House 1.unity :: Directional Light  Directional  100000 -> 1.3
+  remove  Assets/Scenes/House 1.unity :: Directional Light  HDAdditionalLightData
+  light   Assets/Scenes/House 1.unity :: Point Light  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/House 1.unity :: Point Light  HDAdditionalLightData
+  light   Assets/Scenes/House 1.unity :: Point Light (1)  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/House 1.unity :: Point Light (1)  HDAdditionalLightData
+  light   Assets/Scenes/House 1.unity :: Point Light (2)  Point  23873.24 -> 3.092
+  remove  Assets/Scenes/House 1.unity :: Point Light (2)  HDAdditionalLightData
+  sky     Assets/Scenes/House 1.unity -> FS000_Day_01
+  volume  Assets/Scenes/House 1.unity :: added Global Volume (URP)
+  camera  Assets/Scenes/Main Menu.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/Main Menu.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/Main Menu.unity :: Directional Light  Directional  100000 -> 1.3
+  remove  Assets/Scenes/Main Menu.unity :: Directional Light  HDAdditionalLightData
+  sky     Assets/Scenes/Main Menu.unity -> FS000_Day_01
+  volume  Assets/Scenes/Main Menu.unity :: added Global Volume (URP)
+  camera  Assets/Scenes/OutdoorsScene.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/OutdoorsScene.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/OutdoorsScene.unity :: Sun  Directional  400000 -> 3
+  remove  Assets/Scenes/OutdoorsScene.unity :: Sun  HDAdditionalLightData
+  volume  Assets/Scenes/OutdoorsScene.unity :: Sky and Fog Volume  SkyandFogSettingsProfile -> URP_GlobalVolumeProfile
+  remove  Assets/Scenes/OutdoorsScene.unity :: StaticLightingSky  StaticLightingSky
+  sky     Assets/Scenes/OutdoorsScene.unity -> FS000_Day_01
+  camera  Assets/Scenes/Painting Puzzle.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/Painting Puzzle.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/Painting Puzzle.unity :: Directional Light  Directional  56774.88 -> 0.738
+  remove  Assets/Scenes/Painting Puzzle.unity :: Directional Light  HDAdditionalLightData
+  light   Assets/Scenes/Painting Puzzle.unity :: Point Light (1)  Point  8753.52 -> 1.134
+  remove  Assets/Scenes/Painting Puzzle.unity :: Point Light (1)  HDAdditionalLightData
+  remove  Assets/Scenes/Painting Puzzle.unity :: StaticLightingSky  StaticLightingSky
+  light   Assets/Scenes/Painting Puzzle.unity :: Spot Light  Spot  8864.03 -> 1.148
+  remove  Assets/Scenes/Painting Puzzle.unity :: Spot Light  HDAdditionalLightData
+  light   Assets/Scenes/Painting Puzzle.unity :: Point Light  Point  7957.75 -> 1.031
+  remove  Assets/Scenes/Painting Puzzle.unity :: Point Light  HDAdditionalLightData
+  sky     Assets/Scenes/Painting Puzzle.unity -> FS000_Day_01
+  volume  Assets/Scenes/Painting Puzzle.unity :: added Global Volume (URP)
+  camera  Assets/Scenes/QuestSystemTest.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/QuestSystemTest.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/QuestSystemTest.unity :: Sun  Directional  130000 -> 1.69
+  remove  Assets/Scenes/QuestSystemTest.unity :: Sun  HDAdditionalLightData
+  volume  Assets/Scenes/QuestSystemTest.unity :: Sky and Fog Volume  SkyandFogSettingsProfile -> URP_GlobalVolumeProfile
+  remove  Assets/Scenes/QuestSystemTest.unity :: StaticLightingSky  StaticLightingSky
+  sky     Assets/Scenes/QuestSystemTest.unity -> FS000_Day_01
+  camera  Assets/Scenes/World Main.unity :: Main Camera  clear=Skybox
+  remove  Assets/Scenes/World Main.unity :: Main Camera  HDAdditionalCameraData
+  light   Assets/Scenes/World Main.unity :: Directional Light  Directional  56774.88 -> 0.738
+  remove  Assets/Scenes/World Main.unity :: Directional Light  HDAdditionalLightData
+  remove  Assets/Scenes/World Main.unity :: StaticLightingSky  StaticLightingSky
+  light   Assets/Scenes/World Main.unity :: Spot Light  Spot  8864.03 -> 1.148
+  remove  Assets/Scenes/World Main.unity :: Spot Light  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Point Light  Point  7957.75 -> 1.031
+  remove  Assets/Scenes/World Main.unity :: Point Light  HDAdditionalLightData
+  terrain Assets/Scenes/World Main.unity :: Terrain -> TerrainLit
+  light   Assets/Scenes/World Main.unity :: Point Light (2)  Point  9549.3 -> 1.237
+  remove  Assets/Scenes/World Main.unity :: Point Light (2)  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Point Light (3)  Point  9549.3 -> 1.237
+  remove  Assets/Scenes/World Main.unity :: Point Light (3)  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Spot Light (1)  Spot  35180.72 -> 4.557
+  remove  Assets/Scenes/World Main.unity :: Spot Light (1)  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Point Light (1)  Point  15915.49 -> 2.061
+  remove  Assets/Scenes/World Main.unity :: Point Light (1)  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Point Light (6)  Point  15915.49 -> 2.061
+  remove  Assets/Scenes/World Main.unity :: Point Light (6)  HDAdditionalLightData
+  light   Assets/Scenes/World Main.unity :: Point Light (4)  Point  15915.49 -> 2.061
+  remove  Assets/Scenes/World Main.unity :: Point Light (4)  HDAdditionalLightData
+  sky     Assets/Scenes/World Main.unity -> FS000_Day_01
+  volume  Assets/Scenes/World Main.unity :: added Global Volume (URP)

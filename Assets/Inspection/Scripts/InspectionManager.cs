@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Rendering.HighDefinition;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 /// <summary>
@@ -25,7 +25,7 @@ public class InspectionManager : MonoBehaviour
     //[SerializeField, Range(5f, 90f)] private float fieldOfView = 30f;
     [Tooltip("Extra room around the object's bounding sphere.")]
     [SerializeField, Min(1f)] private float framingPadding = 1.1f;
-    [Tooltip("Alpha 0 gives a transparent background if the HDRP asset's color buffer format has alpha (R16G16B16A16).")]
+    [Tooltip("Alpha 0 gives a transparent background. In URP, post-processing drops alpha unless the URP asset's Alpha Processing is on.")]
     [SerializeField] private Color backgroundColor = new Color(0f, 0f, 0f, 0f);
 
     [Header("UI")]
@@ -215,11 +215,9 @@ public class InspectionManager : MonoBehaviour
         inspectionCamera.backgroundColor = backgroundColor;
         inspectionCamera.targetTexture = renderTexture;
 
-        var hd = inspectionCamera.GetComponent<HDAdditionalCameraData>();
-        if (hd == null) hd = inspectionCamera.gameObject.AddComponent<HDAdditionalCameraData>();
-        hd.clearColorMode = HDAdditionalCameraData.ClearColorMode.Color;
-        hd.backgroundColorHDR = backgroundColor;
-        hd.antialiasing = HDAdditionalCameraData.AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+        var urp = inspectionCamera.GetComponent<UniversalAdditionalCameraData>();
+        if (urp == null) urp = inspectionCamera.gameObject.AddComponent<UniversalAdditionalCameraData>();
+        urp.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
     }
 
     // ---------------------------------------------------------------- spawning

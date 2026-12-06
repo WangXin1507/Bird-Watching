@@ -25,6 +25,7 @@ public class PaintingPiecePickup : Interactable
     // The highlight and reveal materials read these, and sample them with the pieces' painting UVs.
     private static readonly int HighlightTexID = Shader.PropertyToID("_BaseTexture");
     private static readonly int BaseColorMapID = Shader.PropertyToID("_BaseColorMap");
+    private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap"); // URP Lit name
 
     [Tooltip("Must match the Puzzle Id on the PaintingPuzzle desk.")]
     [SerializeField] private string puzzleId = "TornPainting";
@@ -120,6 +121,7 @@ public class PaintingPiecePickup : Interactable
                     block.SetTexture(PaintingTexID, painting);
                     block.SetTexture(HighlightTexID, painting);
                     block.SetTexture(BaseColorMapID, painting);
+                    block.SetTexture(BaseMapID, painting);
                 }
                 rend.SetPropertyBlock(block);
             }
@@ -215,6 +217,7 @@ public class PaintingPiecePickup : Interactable
                 block.SetTexture(PaintingTexID, painting);
                 block.SetTexture(HighlightTexID, painting);
                 block.SetTexture(BaseColorMapID, painting);
+                block.SetTexture(BaseMapID, painting);
             }
             rend.SetPropertyBlock(block);
         }

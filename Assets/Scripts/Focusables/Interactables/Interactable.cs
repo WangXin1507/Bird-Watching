@@ -1,7 +1,6 @@
 using FMODUnity;
 using System;
 using UnityEngine;
-using UnityEngine.Rendering.HighDefinition;
 
 public class Interactable : Focusable, IInteractable
 {
