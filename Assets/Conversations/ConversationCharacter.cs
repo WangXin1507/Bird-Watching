@@ -18,6 +18,8 @@ namespace BirdWatching.Conversation
         [Header("FadingSettings")] 
         [SerializeField] private float sizeShorten = 0.8f;
         [SerializeField] private float darkenAmount = 0.75f;
+        [SerializeField] private float textboxAlpha = 0.8f;
+        [SerializeField] private float nameplateAlpha = 0.8f;
         
         UIElement element;
 
@@ -59,10 +61,12 @@ namespace BirdWatching.Conversation
 
             
             shadedImage.color = new Color(shadedImage.color.r, shadedImage.color.g, shadedImage.color.b, darkenAmount);
-            nameplate.color = new Color(nameplate.color.r, nameplate.color.g, nameplate.color.b, 0f);
-            nameplateText.color = new Color(nameplateText.color.r, nameplateText.color.g, nameplateText.color.b, 0f);
-            text.text = "";
-            textBox.color = new Color(textBox.color.r, textBox.color.g, textBox.color.b, 0f);
+            //nameplate.color = new Color(nameplate.color.r, nameplate.color.g, nameplate.color.b, 0f);
+            //nameplateText.color = new Color(nameplateText.color.r, nameplateText.color.g, nameplateText.color.b, 0f);
+            nameplate.gameObject.SetActive(false);
+            //text.text = "";
+            //textBox.color = new Color(textBox.color.r, textBox.color.g, textBox.color.b, 0f);
+            textBox.gameObject.SetActive(false);
         }
         
         public void FadeInCharacterSpeech()
@@ -77,9 +81,11 @@ namespace BirdWatching.Conversation
             shadedImage.rectTransform.anchoredPosition = image.rectTransform.anchoredPosition; 
             
             shadedImage.color = new Color(shadedImage.color.r, shadedImage.color.g, shadedImage.color.b, 0f);
-            nameplate.color = new Color(nameplate.color.r, nameplate.color.g, nameplate.color.b, 1f);
-            nameplateText.color = new Color(nameplateText.color.r, nameplateText.color.g, nameplateText.color.b, 1f);
-            textBox.color = new Color(textBox.color.r, textBox.color.g, textBox.color.b, 1f);
+            //nameplate.color = new Color(nameplate.color.r, nameplate.color.g, nameplate.color.b, 1f);
+            //nameplateText.color = new Color(nameplateText.color.r, nameplateText.color.g, nameplateText.color.b, 1f);
+            nameplate.gameObject.SetActive(true);
+            //textBox.color = new Color(textBox.color.r, textBox.color.g, textBox.color.b, textboxAlpha);
+            textBox.gameObject.SetActive(true);
         }
 
         void Awake()
