@@ -2192,7 +2192,7 @@ Transform:
   m_GameObject: {fileID: 103822112}
   serializedVersion: 2
   m_LocalRotation: {x: 0.026965087, y: -0.037505362, z: 0.0010124164, w: 0.99893206}
-  m_LocalPosition: {x: -8.733231, y: 3.1229863, z: -1.5581665}
+  m_LocalPosition: {x: -8.733404, y: 3.1210418, z: -1.5582457}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2234,7 +2234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineSplineDolly
   m_SplineSettings:
     Spline: {fileID: 1964605542}
-    Position: 0.99348533
+    Position: 0.9896908
     Units: 1
   SplineOffset: {x: 0, y: 0, z: 0}
   CameraRotation: 0
@@ -29809,8 +29809,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
-    m_Value: 42
+    Enabled: 1
+    m_Value: 100
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -38925,7 +38925,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2188626570381399317, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -48946772
+      value: -48957480
       objectReference: {fileID: 0}
     - target: {fileID: 2204938772551962573, guid: 7b945834a0911864f9023aee8044449d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -44348,7 +44348,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 85
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -44374,8 +44374,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451078093}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.29468924, y: -0.56169736, z: -0.22367951, w: 0.74001473}
-  m_LocalPosition: {x: -31.83116, y: 8.995811, z: -34.858654}
+  m_LocalRotation: {x: 0, y: -0.79126847, z: 0, w: 0.6114689}
+  m_LocalPosition: {x: 4.17817, y: 4.84111, z: 16.09233}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44404,8 +44404,8 @@ MonoBehaviour:
     Enabled: 0
     DefaultMode: 2
   DefaultBlend:
-    Style: 1
-    Time: 2
+    Style: 0
+    Time: 0
     CustomCurve:
       serializedVersion: 2
       m_Curve: []
