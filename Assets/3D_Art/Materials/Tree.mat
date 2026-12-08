@@ -183,10 +183,10 @@ Material:
     - _EnableGeometricSpecularAA: 0
     - _EnergyConservingSpecularColor: 1
     - _ExcludeFromTUAndAA: 0
-    - _Flutter: 0.02
+    - _Flutter: 1
     - _FlutterSpeed: 8
     - _GustFreq: 0.1
-    - _Height: 0.2
+    - _Height: 15
     - _HeightAmplitude: 0.02
     - _HeightCenter: 0.5
     - _HeightMapParametrization: 0
@@ -225,6 +225,7 @@ Material:
     - _RefractionModel: 0
     - _RenderQueueType: 1
     - _RequireSplitLighting: 0
+    - _RootOffset: 0
     - _Smoothness: 0.5
     - _SmoothnessRemapMax: 0
     - _SmoothnessRemapMin: 0
@@ -243,7 +244,7 @@ Material:
     - _StencilWriteMaskDistortionVec: 4
     - _StencilWriteMaskGBuffer: 15
     - _StencilWriteMaskMV: 41
-    - _Strength: 0.1
+    - _Strength: 1.3
     - _SubsurfaceMask: 1
     - _SupportDecals: 1
     - _SurfaceType: 0

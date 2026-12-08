@@ -1,40 +1,42 @@
-// Wind.hlsl : returns a displaced world-space position
+// Wind.hlsl : the root point comes from the object's own matrix, so it follows the object anywhere
 void Wind_float(
-    float3 PositionWS,   // Position node (World)
-    float3 PivotWS,      // Object node > Position
-    float3 NormalWS,     // Normal Vector node (World)
-    float  Time,         // Time node > Time
-    float2 WindDir,      // XZ wind direction
-    float  Strength,     // main bend amount (meters at full height)
-    float  Speed,        // main sway speed
-    float  GustFreq,     // how quickly gusts roll across the world
-    float  Flutter,      // small per-leaf jitter amount
+    float3 PositionWS,    // Position node (World)
+    float3 RootOffsetOS,  // object-space root, e.g. (0, -0.072, 0); (0,0,0) = the object's pivot
+    float3 NormalWS,      // Normal Vector node (World)
+    float  Time,
+    float2 WindDir,
+    float  Strength,
+    float  Speed,
+    float  GustFreq,
+    float  Flutter,
     float  FlutterSpeed,
-    float  Height,       // rough plant height; sets where bending reaches full strength
-    float  Mask,         // 1, or vertex color R if the model has it painted
+    float  Height,
+    float  Mask,
     out float3 OutPositionWS)
 {
+    #if defined(SHADERGRAPH_PREVIEW)
+    float3 rootWS = RootOffsetOS;   // the graph preview has no real object matrix
+    #else
+    float3 rootWS = mul(GetObjectToWorldMatrix(), float4(RootOffsetOS, 1.0)).xyz;
+    #endif
+
     float2 dir = normalize(WindDir + 1e-5);
 
-    // 0 at the pivot, 1 at Height. Squaring it keeps the base stiff and curves the bend
-    float h = saturate((PositionWS.y - PivotWS.y) / max(Height, 1e-3));
+    float h = saturate((PositionWS.y - rootWS.y) / max(Height, 1e-3));
     float bendW = h * h * Mask;
 
-    // Phase from the pivot so neighboring plants don't sway in sync
-    float phase = dot(PivotWS.xz, float2(0.13, 0.27));
-    float gust  = sin(Time * Speed * 0.37 + dot(PivotWS.xz, dir) * GustFreq) * 0.5 + 0.5;
+    float phase = dot(rootWS.xz, float2(0.13, 0.27));
+    float gust  = sin(Time * Speed * 0.37 + dot(rootWS.xz, dir) * GustFreq) * 0.5 + 0.5;
     float sway  = sin(Time * Speed + phase) * 0.35 + gust;
 
     float3 bend = float3(dir.x, 0, dir.y) * sway * Strength * bendW;
 
-    // High-frequency flutter along the normal, different for each vertex
     float f = sin(Time * FlutterSpeed + dot(PositionWS, float3(1.7, 2.3, 1.1)) * 4.0);
     float3 flutter = NormalWS * f * Flutter * h * Mask;
 
     float3 p = PositionWS + bend + flutter;
 
-    // Keep each vertex's distance from the pivot so cards bend in an arc instead of stretching
-    float3 rel     = p - PivotWS;
-    float  origLen = length(PositionWS - PivotWS);
-    OutPositionWS  = PivotWS + rel * (origLen / max(length(rel), 1e-4));
+    float3 rel     = p - rootWS;
+    float  origLen = length(PositionWS - rootWS);
+    OutPositionWS  = rootWS + rel * (origLen / max(length(rel), 1e-4));
 }
