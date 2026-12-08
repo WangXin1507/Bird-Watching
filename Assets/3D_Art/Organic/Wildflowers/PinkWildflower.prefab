@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6035866150224015058}
+  - component: {fileID: 1792931575712152058}
   m_Layer: 0
   m_Name: PinkWildflower
   m_TagString: Untagged
@@ -32,6 +33,28 @@ Transform:
   - {fileID: 2470025594726692047}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &1792931575712152058
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8018165261260386341}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.024599994
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5558349538553712375}
+    - renderer: {fileID: 6268214025688053374}
+    - renderer: {fileID: 4017360600428894132}
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1001 &2724099759763870500
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46,7 +69,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.21
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -84,10 +107,30 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: a8f66f32565bd284a99f652ceb174f2d, type: 2}
+    - target: {fileID: -1967208467374066183, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.119
+      objectReference: {fileID: 0}
+    - target: {fileID: -922999061820070566, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8f66f32565bd284a99f652ceb174f2d, type: 2}
+    - target: {fileID: 149109416651012213, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.128
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
       propertyPath: m_Name
       value: wildflowers
       objectReference: {fileID: 0}
+    - target: {fileID: 1300830429011838096, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8f66f32565bd284a99f652ceb174f2d, type: 2}
+    - target: {fileID: 7561204269127343571, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a8f66f32565bd284a99f652ceb174f2d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -96,5 +139,20 @@ PrefabInstance:
 --- !u!4 &2470025594726692047 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+  m_PrefabInstance: {fileID: 2724099759763870500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4017360600428894132 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1300830429011838096, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+  m_PrefabInstance: {fileID: 2724099759763870500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5558349538553712375 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7561204269127343571, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
+  m_PrefabInstance: {fileID: 2724099759763870500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6268214025688053374 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -922999061820070566, guid: 2ffddf64b79f7a241a01e7ed6f76075f, type: 3}
   m_PrefabInstance: {fileID: 2724099759763870500}
   m_PrefabAsset: {fileID: 0}
